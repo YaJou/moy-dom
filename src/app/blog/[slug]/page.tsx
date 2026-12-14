@@ -10,13 +10,14 @@ import {
 import { StickyArticleToc } from "@/components/blog/StickyArticleToc";
 import { HouseImage } from "@/components/ui/HouseImage";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
-import { ArticleSchema } from "@/components/seo/Schema";
+import { ArticleSchema, FaqPageSchema } from "@/components/seo/Schema";
 import {
   blogArticles,
   getBlogArticle,
   getBlogArticleHref,
   type BlogArticle,
 } from "@/data/blog";
+import { PLANIROVKA_FAQ } from "@/data/blog/articles/planirovka";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -38,7 +39,7 @@ export async function generateMetadata({
   if (!article) return {};
 
   return buildPageMetadata({
-    title: article.title,
+    title: article.seoTitle ?? article.title,
     description: article.description,
     path: getBlogArticleHref(slug),
     image: article.image,
@@ -103,7 +104,7 @@ function JournalArticle({ article }: { article: BlogArticle }) {
           <div className="ja-cover-frame">
             <HouseImage
               src={article.image}
-              alt={article.title}
+              alt={article.coverAlt ?? article.coverCaption ?? article.title}
               fill
               objectFit="cover"
               sizes="1200px"
@@ -224,21 +225,30 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   const article = getBlogArticle(slug);
   if (!article) notFound();
 
+  const faqItems =
+    article.slug === "planirovka-odnoetazhnogo-doma-100-kv-m"
+      ? PLANIROVKA_FAQ.map((item) => ({
+          question: item.question,
+          answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+        }))
+      : [];
+
   return (
     <>
       <ArticleSchema
-        title={article.title}
+        title={article.seoTitle ?? article.title}
         description={article.description}
         path={getBlogArticleHref(slug)}
         image={article.image}
         datePublished={article.dateIso}
         dateModified={article.updatedDateIso ?? article.dateIso}
       />
+      <FaqPageSchema items={faqItems} />
       <Breadcrumb
         items={[
           { label: "Главная", href: "/" },
           { label: "Статьи", href: "/blog/" },
-          { label: article.title },
+          { label: article.cardTitle ?? article.title },
         ]}
       />
       {article.slug === "ipoteka" ? (

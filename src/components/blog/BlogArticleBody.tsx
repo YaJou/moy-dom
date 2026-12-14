@@ -11,12 +11,28 @@ import {
   FinishStagesSwitcher,
   FinishViewingChecklist,
 } from "@/components/blog/OtdelkaInteractive";
+import { EditorialImage } from "@/components/blog/EditorialImage";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
 
 interface BlogArticleBodyProps {
   blocks: ArticleBlock[];
   variant?: "default" | "journal";
+}
+
+/** Inline markdown links: [label](/path/) */
+function richText(text: string, linkClassName: string): ReactNode[] {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const match = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part);
+    if (!match) return <Fragment key={i}>{part}</Fragment>;
+    return (
+      <Link key={i} href={match[2]} className={linkClassName}>
+        {match[1]}
+      </Link>
+    );
+  });
 }
 
 export function BlogArticleBody({
@@ -24,6 +40,7 @@ export function BlogArticleBody({
   variant = "default",
 }: BlogArticleBodyProps) {
   const journal = variant === "journal";
+  const linkClass = journal ? "ja-text-link" : "text-forest underline";
 
   return (
     <div className={cn(journal ? "ja-body" : "prose-blog mx-auto max-w-3xl")}>
@@ -39,7 +56,7 @@ export function BlogArticleBody({
                     : "mb-5 text-sm leading-relaxed text-gray sm:text-base"
                 }
               >
-                {block.text}
+                {richText(block.text, linkClass)}
               </p>
             );
 
@@ -250,6 +267,67 @@ export function BlogArticleBody({
                   </tbody>
                 </table>
               </div>
+            );
+
+          case "image":
+            return (
+              <figure key={index} className={journal ? "ja-figure" : "mb-8"}>
+                <EditorialImage
+                  src={block.src}
+                  alt={block.alt}
+                  aspect="945 / 671"
+                  width={945}
+                  height={671}
+                />
+                {block.caption ? (
+                  <figcaption
+                    className={
+                      journal
+                        ? "ja-caption"
+                        : "mt-2 text-sm text-muted"
+                    }
+                  >
+                    {block.caption}
+                  </figcaption>
+                ) : null}
+              </figure>
+            );
+
+          case "faq":
+            return (
+              <div key={index} className="pr-faq">
+                {block.items.map((item) => (
+                  <details key={item.question} className="pr-faq-item">
+                    <summary>
+                      {item.question}
+                      <span aria-hidden className="pr-faq-plus">
+                        +
+                      </span>
+                    </summary>
+                    <p>{richText(item.answer, linkClass)}</p>
+                  </details>
+                ))}
+              </div>
+            );
+
+          case "cta":
+            return (
+              <aside
+                key={index}
+                className={journal ? "ja-card" : "mb-8 rounded-card border border-border bg-page p-4 sm:p-5"}
+              >
+                <p className={journal ? undefined : "text-sm leading-relaxed text-muted sm:text-base"}>
+                  {richText(block.text, linkClass)}
+                </p>
+                <p className={journal ? "mt-3" : "mt-3"}>
+                  <Link
+                    href={block.href}
+                    className={journal ? "ja-text-link" : "font-semibold text-forest hover:underline"}
+                  >
+                    {block.label}
+                  </Link>
+                </p>
+              </aside>
             );
 
           case "interactive":

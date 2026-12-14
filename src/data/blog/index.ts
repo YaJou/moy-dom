@@ -1,5 +1,6 @@
 import { ipotekaBlocks } from "@/data/blog/articles/ipoteka";
 import { otdelkaBlocks } from "@/data/blog/articles/otdelka";
+import { planirovkaBlocks } from "@/data/blog/articles/planirovka";
 import { prichinyBlocks } from "@/data/blog/articles/prichiny";
 import { uchastokBlocks } from "@/data/blog/articles/uchastok";
 
@@ -31,6 +32,22 @@ export type ArticleBlock =
       }[];
     }
   | {
+      type: "image";
+      src: string;
+      alt: string;
+      caption?: string;
+    }
+  | {
+      type: "faq";
+      items: { question: string; answer: string }[];
+    }
+  | {
+      type: "cta";
+      text: string;
+      href: string;
+      label: string;
+    }
+  | {
       type: "interactive";
       kind:
         | "reasons"
@@ -53,7 +70,10 @@ export interface BlogArticleAuthor {
 
 export interface BlogArticle {
   slug: string;
+  /** H1 на странице */
   title: string;
+  /** Title для поиска / Open Graph, если отличается от H1 */
+  seoTitle?: string;
   /** Короткий заголовок для карточек на /blog */
   cardTitle?: string;
   description: string;
@@ -71,6 +91,8 @@ export interface BlogArticle {
   /** Время чтения по объёму текста (~180 сл./мин + таблицы) */
   readTime: string;
   image: string;
+  /** alt обложки (если нет — title) */
+  coverAlt?: string;
   coverCaption?: string;
   layout?: "default" | "journal";
   author?: BlogArticleAuthor;
@@ -115,6 +137,40 @@ export const blogHubCopy = {
 
 export const blogArticles: BlogArticle[] = [
   {
+    slug: "planirovka-odnoetazhnogo-doma-100-kv-m",
+    title: "Планировка одноэтажного дома 100 кв м: что смотреть на плане",
+    seoTitle:
+      "Планировка одноэтажного дома 100 кв м: разбор планов с ценами 2026",
+    cardTitle: "Планировка одноэтажного дома 100 кв м",
+    description:
+      "Как устроена планировка одноэтажного дома 100 кв м: площади комнат на примерах домов 87 и 105 м², типичные ошибки и цены на декабрь 2026. Сравните планы.",
+    excerpt:
+      "Площади комнат на примерах 87 и 105 м², типичные ошибки на плане и цены на декабрь 2026.",
+    date: "14 декабря 2026",
+    dateIso: "2026-12-14",
+    category: "construction",
+    topicLabel: "Планировка",
+    categoryLabel: "Планировка",
+    popular: true,
+    readTime: "16 мин",
+    image: "/images/houses/engels-snt-malinki-pokrovskoye-105/02.webp",
+    coverAlt:
+      "Одноэтажный дом 105 м² Кров-Сервис в СНТ «Малинки», Энгельс: фасад",
+    coverCaption:
+      "Одноэтажный дом 105 м² Кров-Сервис в СНТ «Малинки», Энгельс: фасад",
+    layout: "journal",
+    taskId: "house",
+    author: {
+      name: "Кров-Сервис",
+      role: "Отдел продаж и сопровождения объектов",
+      experience:
+        "Помогаем сравнить планировки готовых домов: площади комнат, участок и комплектацию до просмотра.",
+      href: "/about/",
+    },
+    relatedSlugs: ["prichiny", "otdelka", "ipoteka"],
+    blocks: planirovkaBlocks,
+  },
+  {
     slug: "uchastok",
     title: "Как выбрать участок под дом: что проверить до покупки",
     cardTitle: "Как выбрать участок под дом: что проверить до покупки",
@@ -143,7 +199,7 @@ export const blogArticles: BlogArticle[] = [
         "Помогаем оценить участок вместе с домом: подъезд, двор, коммуникации и вопросы до покупки. Юридический вывод — по документам конкретного объекта.",
       href: "/about/",
     },
-    relatedSlugs: ["prichiny", "otdelka", "ipoteka"],
+    relatedSlugs: ["planirovka-odnoetazhnogo-doma-100-kv-m", "prichiny", "otdelka"],
     blocks: uchastokBlocks,
   },
   {
@@ -174,7 +230,11 @@ export const blogArticles: BlogArticle[] = [
         "Помогаем с информацией по домам, комплектацией и организацией просмотра. Решение по кредиту принимает банк.",
       href: "/about/",
     },
-    relatedSlugs: ["uchastok", "otdelka", "prichiny"],
+    relatedSlugs: [
+      "planirovka-odnoetazhnogo-doma-100-kv-m",
+      "uchastok",
+      "otdelka",
+    ],
     blocks: ipotekaBlocks,
   },
   {
@@ -206,7 +266,11 @@ export const blogArticles: BlogArticle[] = [
         "Помогаем покупателям сверять комплектацию на просмотре: стены, стяжка, инженерия и состав работ в договоре.",
       href: "/about/",
     },
-    relatedSlugs: ["prichiny", "uchastok", "ipoteka"],
+    relatedSlugs: [
+      "planirovka-odnoetazhnogo-doma-100-kv-m",
+      "prichiny",
+      "uchastok",
+    ],
     blocks: otdelkaBlocks,
   },
   {
@@ -242,7 +306,11 @@ export const blogArticles: BlogArticle[] = [
         "Помогаем сравнить готовые дома: планировку, участок, комплектацию и оставшиеся работы до переезда.",
       href: "/about/",
     },
-    relatedSlugs: ["ipoteka", "otdelka", "uchastok"],
+    relatedSlugs: [
+      "planirovka-odnoetazhnogo-doma-100-kv-m",
+      "ipoteka",
+      "otdelka",
+    ],
     blocks: prichinyBlocks,
   },
 ];

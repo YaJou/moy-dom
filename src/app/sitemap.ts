@@ -22,7 +22,7 @@ const STATIC_LASTMOD: Record<string, string> = {
   "/catalog/": "2026-12-14",
   "/catalog/saratov/": "2026-12-14",
   "/catalog/engels/": "2026-10-03",
-  "/blog/": "2026-10-03",
+  "/blog/": "2026-12-14",
   "/blog/checklist/": "2026-10-03",
   "/about/": "2026-10-03",
   "/contacts/": "2026-10-03",
