@@ -15,8 +15,7 @@ export function HouseKeyFeatures({ house, detail }: HouseKeyFeaturesProps) {
     <section className="hp-section" id="highlights">
       <h2 className="hp-h2">Главное об этом доме</h2>
       <p className="hp-lead">
-        Конкретные особенности планировки и участка — без повторения цены и
-        метража из карточки.
+        Планировка, участок и комплектация — коротко по делу.
       </p>
       <ul className="hp-features">
         {features.map((item) => (

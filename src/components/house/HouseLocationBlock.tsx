@@ -18,7 +18,7 @@ export function HouseLocationBlock({ house, detail }: HouseLocationBlockProps) {
     <section className="hp-section" id="location">
       <h2 className="hp-h2">Что вокруг дома</h2>
       <p className="hp-lead">
-        Карта, инфраструктура и дорога к объекту — без общих абзацев вместо фактов.
+        Карта, инфраструктура рядом и подъезд к участку.
       </p>
 
       <div className="hp-location-grid">
