@@ -3377,15 +3377,37 @@
   .ja-ul,
   .ja-ol {
     margin: 0 0 24px;
-    padding-left: 22px;
+    padding-left: 0;
     font-size: 18px;
     line-height: 30px;
     color: var(--text);
   }
 
+  .ja-ul {
+    padding-left: 1.15em;
+    list-style: disc;
+  }
+
+  .ja-ol {
+    list-style: none;
+    counter-reset: ja-step;
+  }
+
   .ja-ul li,
   .ja-ol li {
     margin-bottom: 8px;
+  }
+
+  /* Номер в начале строки — без сдвига всего блока вправо */
+  .ja-ol li {
+    position: relative;
+    padding-left: 0;
+  }
+
+  .ja-ol li::before {
+    counter-increment: ja-step;
+    content: counter(ja-step) ". ";
+    font-weight: 700;
   }
 
   .ja-card {
