@@ -6,25 +6,49 @@ import { formatPrice } from "@/lib/utils";
 import type { Metadata } from "next";
 import type { HouseDetailContent } from "@/data/house-detail";
 
-export function buildHouseTitle(house: House): string {
-  const price = formatPrice(house.price);
-  const soldPrefix = house.badge === "sold" ? "Продан: " : "";
-  const alreadyHasPlace =
-    house.title.includes(house.city) || house.title.includes(house.district);
-  if (alreadyHasPlace) {
-    return `${soldPrefix}${house.title} — ${price} | Кров-Сервис`;
-  }
-  return `${soldPrefix}${house.title} в ${house.district}, ${house.city} — ${price}`;
+function formatLandSeo(land: number): string {
+  return Number.isInteger(land) ? String(land) : String(land).replace(".", ",");
 }
 
+/** «в Энгельсе», «в Саратове», «в Балаково». */
+function cityInPrepositional(city: string): string {
+  if (/о$/i.test(city) || /е$/i.test(city)) return city;
+  if (/в$/i.test(city) || /ф$/i.test(city)) return `${city}е`;
+  if (/а$/i.test(city)) return `${city.slice(0, -1)}е`;
+  return `${city}е`;
+}
+
+/** Title ~54 знака; с шаблоном layout «| Кров-Сервис» — около 68. */
+export function buildHouseTitle(house: House): string {
+  const price = formatPrice(house.price);
+  const land = formatLandSeo(house.land);
+  const city = cityInPrepositional(house.city);
+  const soldPrefix = house.badge === "sold" ? "Продан: " : "";
+  return `${soldPrefix}Дом ${house.area} м² с участком ${land} сот. в ${city} — ${price}`;
+}
+
+/**
+ * Meta description: главное в первых ~150 знаках, всего ориентир ≤160.
+ * Не дублируем длинный shortDescription целиком.
+ */
 export function buildHouseDescription(house: House): string {
-  if (house.badge === "sold") {
-    return `${house.shortDescription} Объект продан — подберём похожий дом в продаже. Звоните: ${siteConfig.phone}.`;
-  }
-  if (house.id === 10) {
-    return `${house.shortDescription} Звоните: ${siteConfig.phone}.`;
-  }
-  return `${house.shortDescription} Участок ${house.land} сот., ${house.bedrooms} спальни, ${house.area} м². Звоните: ${siteConfig.phone}.`;
+  const land = formatLandSeo(house.land);
+  const price = formatPrice(house.price);
+  const city = cityInPrepositional(house.city);
+  const district = house.district.replace(/[«»""]/g, "").trim();
+  const place = district ? `${city}, ${district}` : city;
+  const feature =
+    house.featureLine?.trim() ||
+    `${house.bedrooms} ${house.bedrooms === 1 ? "спальня" : house.bedrooms < 5 ? "спальни" : "спален"}`;
+
+  const soldLead = house.badge === "sold" ? "Продан. " : "";
+  const core = `${soldLead}Дом ${house.area} м² с участком ${land} сот. в ${place}. ${feature}. Цена ${price}.`;
+  const phone = ` Звоните: ${siteConfig.phone}.`;
+  const withPhone = `${core}${phone}`;
+
+  if (withPhone.length <= 160) return withPhone;
+  if (core.length <= 150) return core;
+  return `${core.slice(0, 147).trimEnd()}…`;
 }
 
 export function buildHouseMetadata(house: House): Metadata {
