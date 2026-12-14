@@ -9,7 +9,7 @@ import {
 import { getCityMinPrice } from "@/data/city-landings";
 import { analytics } from "@/lib/analytics";
 import { getFloorPlanImage } from "@/lib/floor-plan";
-import { isFloorPlan } from "@/lib/house-images";
+import { getHouseImageAltForSrc, isFloorPlan } from "@/lib/house-images";
 import { formatPrice, cn } from "@/lib/utils";
 import type { House } from "@/types/house";
 import { AnimatePresence, motion } from "framer-motion";
@@ -37,18 +37,18 @@ const HOME_HERO_SHOTS: {
 }[] = [
   {
     id: 9,
-    facade: "/images/houses/engels-snt-malinki-pokrovskoye-116/02.jpg",
-    interior: "/images/houses/engels-snt-malinki-pokrovskoye-116/07.jpg",
+    facade: "/images/houses/engels-snt-malinki-pokrovskoye-116/02.webp",
+    interior: "/images/houses/engels-snt-malinki-pokrovskoye-116/07.webp",
   },
   {
     id: 8,
-    facade: "/images/houses/engels-snt-malinki-pokrovskoye-105/02.jpg",
-    interior: "/images/houses/engels-snt-malinki-pokrovskoye-105/08.jpg",
+    facade: "/images/houses/engels-snt-malinki-pokrovskoye-105/02.webp",
+    interior: "/images/houses/engels-snt-malinki-pokrovskoye-105/08.webp",
   },
   {
     id: 7,
-    facade: "/images/houses/engels-snt-malinki-pokrovskoye-87/02.jpg",
-    interior: "/images/houses/engels-snt-malinki-pokrovskoye-87/09.jpg",
+    facade: "/images/houses/engels-snt-malinki-pokrovskoye-87/02.webp",
+    interior: "/images/houses/engels-snt-malinki-pokrovskoye-87/09.webp",
   },
 ];
 
@@ -356,7 +356,7 @@ export function HomeHero({
                     >
                       <Image
                         src={activePhoto}
-                        alt={heroHouse.title}
+                        alt={getHouseImageAltForSrc(heroHouse, activePhoto)}
                         fill
                         priority={mode === "facade" && slideIndex === 0}
                         fetchPriority={
@@ -509,7 +509,7 @@ export function HomeHero({
                       >
                         <Image
                           src={src}
-                          alt=""
+                          alt={getHouseImageAltForSrc(thumbHouse, src)}
                           fill
                           className={
                             mode === "plan" ? "object-contain bg-white" : "object-cover"
@@ -581,7 +581,7 @@ export function HomeHero({
                 <Image
                   key={`lightbox-${heroHouse.id}-${activePhoto}`}
                   src={activePhoto}
-                  alt={`${heroHouse.title} — фото ${slideIndex + 1}`}
+                  alt={getHouseImageAltForSrc(heroHouse, activePhoto)}
                   fill
                   className="object-contain"
                   sizes="70vw"
@@ -606,7 +606,10 @@ export function HomeHero({
                     >
                       <Image
                         src={src}
-                        alt=""
+                        alt={getHouseImageAltForSrc(
+                          slides[i]?.house ?? heroHouse,
+                          src
+                        )}
                         fill
                         className="object-cover"
                         sizes="64px"

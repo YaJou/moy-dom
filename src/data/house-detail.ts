@@ -719,7 +719,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
       {
         id: "structure",
         label: "Конструктив",
-        image: "/images/houses/engels-mostootryad-200/02.jpg",
+        image: "/images/houses/engels-mostootryad-200/02.webp",
         rows: [
           { label: "Площадь", value: "200 м²" },
           { label: "Этажность", value: "1 этаж" },
@@ -732,7 +732,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
       {
         id: "finish",
         label: "Отделка",
-        image: "/images/houses/engels-mostootryad-200/12.jpg",
+        image: "/images/houses/engels-mostootryad-200/12.webp",
         rows: [
           { label: "Состояние", value: "Под чистовую отделку" },
           { label: "Штукатурка", value: "Стены оштукатурены" },
@@ -744,7 +744,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
       {
         id: "utilities",
         label: "Коммуникации",
-        image: "/images/houses/engels-mostootryad-200/15.jpg",
+        image: "/images/houses/engels-mostootryad-200/15.webp",
         rows: [
           { label: "Электричество", value: "Разведена по дому" },
           { label: "Канализация", value: "2 выгребные ямы по 3 кольца Ø1,5 м" },
@@ -756,7 +756,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
       {
         id: "plot",
         label: "Участок",
-        image: "/images/houses/engels-mostootryad-200/06.jpg",
+        image: "/images/houses/engels-mostootryad-200/06.webp",
         rows: [
           { label: "Площадь", value: "10 соток (≈33 × 33 м)" },
           { label: "Форма", value: "Ровный квадрат" },
@@ -771,27 +771,27 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
       {
         title: "Фасад и объём",
         caption: "Современный хай-тек с плоской кровлей и панорамным остеклением",
-        image: "/images/houses/engels-mostootryad-200/03.jpg",
+        image: "/images/houses/engels-mostootryad-200/03.webp",
       },
       {
         title: "Участок и забор",
         caption: "10 соток, ровный квадрат ≈33×33 м, забор с кирпичными колоннами",
-        image: "/images/houses/engels-mostootryad-200/07.jpg",
+        image: "/images/houses/engels-mostootryad-200/07.webp",
       },
       {
         title: "Отмостка и двор",
         caption: "Отмостка и водоотвод выполнены — участок готов к благоустройству",
-        image: "/images/houses/engels-mostootryad-200/08.jpg",
+        image: "/images/houses/engels-mostootryad-200/08.webp",
       },
       {
         title: "Внутренний объём",
         caption: "Кухня-гостиная ~60 м² с потолками до 5 м — пространство под ваш интерьер",
-        image: "/images/houses/engels-mostootryad-200/11.jpg",
+        image: "/images/houses/engels-mostootryad-200/11.webp",
       },
       {
         title: "Инженерия внутри",
         caption: "Тёплый пол, стяжка, штукатурка и разводка электрики уже сделаны",
-        image: "/images/houses/engels-mostootryad-200/14.jpg",
+        image: "/images/houses/engels-mostootryad-200/14.webp",
       },
     ],
     articleSections: [
@@ -803,7 +803,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Продаётся современный одноэтажный дом площадью 200 м² на ровном участке 10 соток (примерно 33×33 м) в квартале Мостоотряд города Энгельс. Цена — 21 900 000 ₽.",
           "Архитектура хай-тек: плоская кровля, лаконичный фасад, панорамное остекление и высокие потолки. В кухне-гостиной высота доходит до 5 метров, в остальных помещениях — около 3,5 м. Дом подготовлен под чистовую отделку: базовые строительные и инженерные работы уже выполнены.",
         ],
-        image: "/images/houses/engels-mostootryad-200/02.jpg",
+        image: "/images/houses/engels-mostootryad-200/02.webp",
         imageAlt: "Фасад современного дома 200 м² в Мостоотряде",
       },
       {
@@ -815,7 +815,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Главный акцент пространства — кухня-гостиная-столовая площадью 59,85 м² с потолками до 5 метров. Это сердце дома: здесь удобно жить семьёй, принимать гостей и зонировать кухню, столовую и мягкую зону без тесноты.",
           "Холл 37,72 м² поддерживает ту же логику открытого пространства: широкий вход, удобные связи между комнатами и ощущение «воздуха» уже на пороге.",
         ],
-        image: "/images/houses/engels-mostootryad-200/04.jpg",
+        image: "/images/houses/engels-mostootryad-200/04.webp",
         imageAlt: "Архитектура дома хай-тек с плоской кровлей",
       },
       {
@@ -838,7 +838,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Котельная — 7,01 м²",
           "Чулан — 1,77 м²",
         ],
-        image: "/images/houses/engels-mostootryad-200/01.jpg",
+        image: "/images/houses/engels-mostootryad-200/01.webp",
         imageAlt: "План дома 200 м² с площадями помещений",
       },
       {
@@ -849,7 +849,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Участок ровный, близкий к квадрату ≈33×33 м. Такую геометрию проще благоустроить: понятно, куда поставить авто, где сделать газон, террасу или детскую зону.",
           "По периметру уже стоит забор с кирпичными колоннами. Выполнены отмостка и водоотвод — базовые работы по двору закрыты, остаётся ландшафт и финиш под ваш сценарий жизни.",
         ],
-        image: "/images/houses/engels-mostootryad-200/06.jpg",
+        image: "/images/houses/engels-mostootryad-200/06.webp",
         imageAlt: "Участок 10 соток с забором и кирпичными колоннами",
       },
       {
@@ -868,7 +868,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Две выгребные ямы по 3 кольца Ø1,5 м",
           "Забор с кирпичными колоннами",
         ],
-        image: "/images/houses/engels-mostootryad-200/13.jpg",
+        image: "/images/houses/engels-mostootryad-200/13.webp",
         imageAlt: "Интерьер дома под чистовую отделку",
       },
       {
@@ -893,7 +893,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Мастер-спальня 27 м² с отдельным санузлом позволяет сделать полноценную приватную зону: кровать, место для отдыха и гардероб рядом (9,3 м²). Две другие спальни удобны для детей или кабинета.",
           "Поскольку стены уже оштукатурены, а пол со стяжкой и тёплым контуром готов, чистовая отделка стартует без «грязного» этапа: краска или декоративная штукатурка, напольное покрытие, сантехника, двери и свет.",
         ],
-        image: "/images/houses/engels-mostootryad-200/16.jpg",
+        image: "/images/houses/engels-mostootryad-200/16.webp",
         imageAlt: "Пространство под чистовую отделку и мебель",
       },
       {
@@ -911,7 +911,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Вода и газ: статус уточняется на просмотре",
           "Котельная: 7,01 м²",
         ],
-        image: "/images/houses/engels-mostootryad-200/18.jpg",
+        image: "/images/houses/engels-mostootryad-200/18.webp",
         imageAlt: "Инженерная подготовка дома",
       },
       {
@@ -921,7 +921,7 @@ const houseOverrides: Record<number, Partial<HouseDetailContent>> = {
           "Квартал Мостоотряд — жилая зона Энгельса с частной застройкой. До центра города примерно 15–20 минут на автомобиле, до Саратова — около 25–30 минут.",
           "В районе есть магазины и остановка общественного транспорта. На просмотре покажем удобные маршруты и окружение участка.",
         ],
-        image: "/images/houses/engels-mostootryad-200/09.jpg",
+        image: "/images/houses/engels-mostootryad-200/09.webp",
         imageAlt: "Участок и окружение в квартале Мостоотряд",
       },
       {

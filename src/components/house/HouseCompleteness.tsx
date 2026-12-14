@@ -1,6 +1,7 @@
 "use client";
 
 import { HouseImage } from "@/components/ui/HouseImage";
+import { getHouseImageAltForSrc } from "@/lib/house-images";
 import type { HouseDetailContent } from "@/data/house-detail";
 import {
   buildCompletenessTabs,
@@ -57,7 +58,7 @@ export function HouseCompleteness({ house, detail }: HouseCompletenessProps) {
             <div className="hp-complete-photo">
               <HouseImage
                 src={active.image}
-                alt={`${active.label} — ${house.title}`}
+                alt={getHouseImageAltForSrc(house, active.image)}
                 fill
                 objectFit="contain"
                 sizes="(max-width: 1024px) 100vw, 50vw"

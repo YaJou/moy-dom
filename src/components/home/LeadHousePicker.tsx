@@ -1,7 +1,7 @@
 "use client";
 
 import { realHouses } from "@/data/houses";
-import { getHouseCover } from "@/lib/house-images";
+import { getHouseCover, getHouseImageAlt } from "@/lib/house-images";
 import { cn, formatPrice } from "@/lib/utils";
 import Image from "next/image";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
@@ -75,7 +75,7 @@ export function LeadHousePicker({
             <span className="lead-house-thumb">
               <Image
                 src={getHouseCover(selected)}
-                alt=""
+                alt={getHouseImageAlt(selected, "фасад")}
                 width={56}
                 height={42}
                 className="lead-house-thumb-img"
@@ -146,7 +146,7 @@ export function LeadHousePicker({
                     <span className="lead-house-thumb">
                       <Image
                         src={getHouseCover(house)}
-                        alt=""
+                        alt={getHouseImageAlt(house, "фасад")}
                         width={64}
                         height={48}
                         className="lead-house-thumb-img"

@@ -11,7 +11,12 @@ import {
 } from "@/data/built-portfolio";
 import { getHouseById, realHouses } from "@/data/houses";
 import { getFloorPlanImage } from "@/lib/floor-plan";
-import { getHouseCover, isFloorPlan } from "@/lib/house-images";
+import {
+  getHouseCover,
+  getHouseImageAlt,
+  getHouseImageAltForSrc,
+  isFloorPlan,
+} from "@/lib/house-images";
 import { formatPrice, cn } from "@/lib/utils";
 import type { House } from "@/types/house";
 import Link from "next/link";
@@ -39,7 +44,7 @@ function PortfolioHouseCard({ house, priority }: { house: House; priority?: bool
       <div className="relative aspect-[4/3] overflow-hidden bg-page">
         <HouseImage
           src={getHouseCover(house)}
-          alt={house.title}
+          alt={getHouseImageAlt(house, "фасад")}
           fill
           objectFit="cover"
           priority={priority}
@@ -221,7 +226,7 @@ export function BuiltPortfolioPage() {
                   <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-[12px] bg-page">
                     <HouseImage
                       src={getHouseCover(house)}
-                      alt={house.title}
+                      alt={getHouseImageAlt(house, "фасад")}
                       fill
                       objectFit="cover"
                       sizes="112px"
@@ -263,7 +268,7 @@ export function BuiltPortfolioPage() {
                 <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-page">
                   <HouseImage
                     src={getHouseCover(storyHouse)}
-                    alt={storyHouse.title}
+                    alt={getHouseImageAlt(storyHouse, "фасад")}
                     fill
                     objectFit="cover"
                     sizes="(max-width: 1024px) 100vw, 640px"
@@ -277,7 +282,7 @@ export function BuiltPortfolioPage() {
                     >
                       <HouseImage
                         src={src}
-                        alt=""
+                        alt={getHouseImageAltForSrc(storyHouse, src)}
                         fill
                         objectFit="cover"
                         sizes="160px"
@@ -288,7 +293,7 @@ export function BuiltPortfolioPage() {
                     <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] bg-white">
                       <HouseImage
                         src={storyPlan}
-                        alt="Планировка"
+                        alt={getHouseImageAlt(storyHouse, "планировка")}
                         fill
                         objectFit="contain"
                         sizes="160px"

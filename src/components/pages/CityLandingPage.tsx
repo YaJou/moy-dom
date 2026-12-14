@@ -48,7 +48,7 @@ export function CityLandingPage({ slug }: CityLandingPageProps) {
   const housesCity = landing.catalogHousesFrom ?? landing.city;
   const includedPhoto =
     slug === "balakovo" || slug === "saratov"
-      ? "/images/houses/engels-snt-malinki-pokrovskoye-87/02.jpg"
+      ? "/images/houses/engels-snt-malinki-pokrovskoye-87/02.webp"
       : undefined;
 
   return (

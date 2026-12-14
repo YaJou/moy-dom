@@ -26,12 +26,12 @@ export function getHouseGallerySplit(houseId: number): HouseGallerySplit | null 
   return GALLERY_SPLIT_BY_ID[houseId] ?? null;
 }
 
-/** Главное фото для карточки — 02.jpg */
+/** Главное фото для карточки — 02.webp */
 export function getHouseCover(house: House): string {
   return house.images[1] ?? house.images[0] ?? house.image ?? FALLBACK;
 }
 
-/** Галерея: 02.jpg первым, затем 01.jpg (проект), остальные по порядку */
+/** Галерея: 02.webp первым, затем 01.webp (проект/план), остальные по порядку */
 export function getHouseGallery(house: House): string[] {
   if (house.images.length === 0) {
     return [house.image || FALLBACK];
@@ -50,29 +50,104 @@ export function isFloorPlan(src: string): boolean {
   return isProjectVisualization(src) || /plan/i.test(src);
 }
 
+const FACADE_SUBJECTS = [
+  "фасад",
+  "фасад с улицы",
+  "терраса",
+  "вход",
+  "вид с участка",
+  "экстерьер",
+  "крыльцо",
+];
+
+const INTERIOR_SUBJECTS = [
+  "кухня-гостиная",
+  "спальня",
+  "санузел",
+  "коридор",
+  "тамбур",
+  "техническое помещение",
+  "гостиная",
+  "вторая спальня",
+];
+
+const PLOT_SUBJECTS = ["участок", "двор", "территория"];
+
 export type CatalogCardSlideKind = "facade" | "interior" | "plan" | "plot";
 
 export type CatalogCardSlide = {
   kind: CatalogCardSlideKind;
   label: string;
+  subject: string;
   src: string;
 };
 
-/** Слайды для карусели карточки каталога с подписями. */
-export function getCatalogCardSlides(house: House): CatalogCardSlide[] {
+export type HousePhotoMeta = {
+  src: string;
+  kind: CatalogCardSlideKind;
+  subject: string;
+  alt: string;
+};
+
+/** Место для alt: «СНТ Малинки», без кавычек. */
+export function formatHousePlace(house: House): string {
+  const fromDistrict = house.district
+    .replace(/[«»""]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (fromDistrict) return fromDistrict;
+  return house.city;
+}
+
+export function getHouseImageAlt(house: House, subject: string): string {
+  return `Дом ${house.area} м² в ${formatHousePlace(house)}, ${subject}`;
+}
+
+function subjectForKind(kind: CatalogCardSlideKind, index: number): string {
+  if (kind === "plan") return "планировка";
+  if (kind === "plot") return PLOT_SUBJECTS[index % PLOT_SUBJECTS.length];
+  if (kind === "interior") {
+    return INTERIOR_SUBJECTS[index % INTERIOR_SUBJECTS.length];
+  }
+  return FACADE_SUBJECTS[index % FACADE_SUBJECTS.length];
+}
+
+function labelForSubject(subject: string): string {
+  if (subject === "планировка") return "Планировка";
+  if (subject === "кухня-гостиная") return "Кухня-гостиная";
+  if (subject.startsWith("фасад") || subject === "экстерьер") return "Фасад";
+  if (subject === "терраса" || subject === "крыльцо" || subject === "вход") {
+    return "Фасад";
+  }
+  if (
+    subject === "участок" ||
+    subject === "двор" ||
+    subject === "территория"
+  ) {
+    return "Участок";
+  }
+  return subject.charAt(0).toUpperCase() + subject.slice(1);
+}
+
+/** Все фото дома с kind/subject/alt для галереи и карточек. */
+export function getHousePhotoMetaList(house: House): HousePhotoMeta[] {
   const plan = getFloorPlanImage(house.id);
   const split = getHouseGallerySplit(house.id);
   const withoutPlan = house.images.filter((src) => !isFloorPlan(src));
-  const slides: CatalogCardSlide[] = [];
+  const items: Omit<HousePhotoMeta, "alt">[] = [];
 
-  const pushUnique = (
+  const push = (
     kind: CatalogCardSlideKind,
-    label: string,
-    src: string | null | undefined
+    src: string | null | undefined,
+    indexInKind: number
   ) => {
     if (!src) return;
-    if (slides.some((s) => s.src === src)) return;
-    slides.push({ kind, label, src });
+    if (items.some((item) => item.src === src)) return;
+    items.push({
+      kind,
+      src,
+      subject: subjectForKind(kind, indexInKind),
+    });
   };
 
   if (split) {
@@ -88,34 +163,46 @@ export function getCatalogCardSlides(house: House): CatalogCardSlide[] {
             split.facade + split.interior + split.plot
           )
         : [];
-    facadeImgs.forEach((src) => pushUnique("facade", "Фасад", src));
-    interiorImgs.forEach((src) =>
-      pushUnique("interior", "Кухня-гостиная", src)
-    );
-    if (plan) pushUnique("plan", "Планировка", plan);
-    plotImgs.forEach((src) => pushUnique("plot", "Участок", src));
+    facadeImgs.forEach((src, i) => push("facade", src, i));
+    interiorImgs.forEach((src, i) => push("interior", src, i));
+    plotImgs.forEach((src, i) => push("plot", src, i));
   } else {
     const cover = getHouseCover(house);
     const rest = withoutPlan.filter((src) => src !== cover);
     const mid = Math.max(1, Math.ceil(rest.length / 2));
-    pushUnique("facade", "Фасад", cover);
-    rest.slice(0, mid).forEach((src) => pushUnique("facade", "Фасад", src));
-    rest
-      .slice(mid)
-      .forEach((src) => pushUnique("interior", "Кухня-гостиная", src));
-    if (plan) pushUnique("plan", "Планировка", plan);
+    push("facade", cover, 0);
+    rest.slice(0, mid).forEach((src, i) => push("facade", src, i + 1));
+    rest.slice(mid).forEach((src, i) => push("interior", src, i));
     if (withoutPlan.length >= 10) {
-      const plot = withoutPlan[withoutPlan.length - 1];
-      pushUnique("plot", "Участок", plot);
+      push("plot", withoutPlan[withoutPlan.length - 1], 0);
     }
   }
 
-  if (slides.length === 0) {
-    pushUnique("facade", "Фасад", house.image);
-  }
+  if (plan) push("plan", plan, 0);
+  if (items.length === 0) push("facade", house.image, 0);
 
-  // Карточка: не больше 8 кадров, чтобы счётчик «1 / 8» был осмысленным
-  return slides.slice(0, 8);
+  return items.map((item) => ({
+    ...item,
+    alt: getHouseImageAlt(house, item.subject),
+  }));
+}
+
+export function getHouseImageAltForSrc(house: House, src: string): string {
+  const match = getHousePhotoMetaList(house).find((item) => item.src === src);
+  if (match) return match.alt;
+  return getHouseImageAlt(house, "фото");
+}
+
+/** Слайды для карусели карточки каталога с подписями. */
+export function getCatalogCardSlides(house: House): CatalogCardSlide[] {
+  return getHousePhotoMetaList(house)
+    .slice(0, 8)
+    .map((item) => ({
+      kind: item.kind,
+      label: labelForSubject(item.subject),
+      subject: item.subject,
+      src: item.src,
+    }));
 }
 
 export function formatGasLabel(gas: string): string {

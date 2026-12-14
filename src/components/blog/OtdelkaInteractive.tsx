@@ -33,7 +33,7 @@ const STAGE_PHOTOS = {
   key: {
     id: "key" as const,
     title: "Чистовая",
-    image: "/images/houses/engels-snt-malinki-pokrovskoye-105/08.jpg",
+    image: "/images/houses/engels-snt-malinki-pokrovskoye-105/08.webp",
     caption:
       "Пример более готового интерьера для сравнения. Не тот же объект, что на снимке предчистовой — смотрите разницу состояний, а не «один ремонт во времени».",
     summary:

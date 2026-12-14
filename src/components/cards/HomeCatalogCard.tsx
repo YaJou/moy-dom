@@ -4,7 +4,7 @@ import { CompareButton } from "@/components/house/CompareButton";
 import { FavoriteButton } from "@/components/house/FavoriteButton";
 import { Button } from "@/components/ui/button";
 import { HouseImage } from "@/components/ui/HouseImage";
-import { getHouseCover } from "@/lib/house-images";
+import { getHouseCover, getHouseImageAlt } from "@/lib/house-images";
 import { analytics } from "@/lib/analytics";
 import { formatPrice } from "@/lib/utils";
 import type { House } from "@/types/house";
@@ -24,7 +24,7 @@ interface HomeCatalogCardProps {
 
 export function HomeCatalogCard({ house, priority = false }: HomeCatalogCardProps) {
   const cover = getHouseCover(house);
-  const hasPlan = house.images.some((img) => img.endsWith("/01.jpg"));
+  const hasPlan = house.images.some((img) => /\/01\.(webp|jpe?g|png)$/i.test(img));
   const statusLabel =
     house.readiness === "ready" ? "Готов" : "В продаже";
 
@@ -37,7 +37,7 @@ export function HomeCatalogCard({ house, priority = false }: HomeCatalogCardProp
         >
           <HouseImage
             src={cover}
-            alt={house.title}
+            alt={getHouseImageAlt(house, "фасад")}
             fill
             objectFit="cover"
             priority={priority}

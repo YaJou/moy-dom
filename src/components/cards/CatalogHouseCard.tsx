@@ -7,6 +7,7 @@ import {
   formatGasLabel,
   formatRepairLabel,
   getCatalogCardSlides,
+  getHouseImageAlt,
 } from "@/lib/house-images";
 import { formatPrice, cn } from "@/lib/utils";
 import type { House } from "@/types/house";
@@ -109,7 +110,7 @@ export function CatalogHouseCard({
         {slide && (
           <HouseImage
             src={slide.src}
-            alt={`${house.title} — ${slide.label}`}
+            alt={getHouseImageAlt(house, slide.subject)}
             fill
             objectFit={slide.kind === "plan" ? "contain" : "cover"}
             priority={priority && index === 0}
@@ -283,7 +284,7 @@ export function CatalogHouseCard({
               <div className="relative h-[min(72vh,680px)] w-full overflow-hidden rounded-xl bg-white">
                 <HouseImage
                   src={slide.src}
-                  alt={`${house.title} — ${slide.label}`}
+                  alt={getHouseImageAlt(house, slide.subject)}
                   fill
                   objectFit="contain"
                   sizes="900px"

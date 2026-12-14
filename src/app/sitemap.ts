@@ -42,10 +42,10 @@ const HOUSE_LASTMOD: Record<number, string> = {
   2: "2026-12-14",
   3: "2026-12-14",
   4: "2026-12-14",
-  7: "2026-10-03",
+  7: "2026-12-14",
   8: "2026-12-14",
-  9: "2026-10-03",
-  10: "2026-10-03",
+  9: "2026-12-14",
+  10: "2026-12-14",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

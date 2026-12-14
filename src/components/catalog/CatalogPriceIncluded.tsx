@@ -3,7 +3,7 @@
 import { HouseImage } from "@/components/ui/HouseImage";
 import { housesData } from "@/data/site";
 import { getHousePriceComposition } from "@/lib/house-price-composition";
-import { getHouseCover } from "@/lib/house-images";
+import { getHouseCover, getHouseImageAlt } from "@/lib/house-images";
 import { formatPrice } from "@/lib/utils";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -52,7 +52,7 @@ export function CatalogPriceIncluded() {
             <div className="relative mt-4 aspect-[4/3] overflow-hidden rounded-card bg-page">
               <HouseImage
                 src={getHouseCover(house)}
-                alt={house.title}
+                alt={getHouseImageAlt(house, "фасад")}
                 fill
                 objectFit="cover"
                 sizes="(max-width: 1024px) 100vw, 480px"

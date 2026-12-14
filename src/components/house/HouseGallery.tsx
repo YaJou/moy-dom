@@ -4,6 +4,7 @@ import { FavoriteButton } from "@/components/home/FavoriteButton";
 import { CompareButton } from "@/components/house/CompareButton";
 import { HouseImage } from "@/components/ui/HouseImage";
 import { Icon } from "@/components/ui/Icon";
+import { getHouseImageAltForSrc } from "@/lib/house-images";
 import {
   getHouseGalleryCategories,
   type GalleryCategoryId,
@@ -23,7 +24,14 @@ export function HouseGallery({ house }: HouseGalleryProps) {
   const [categoryId, setCategoryId] = useState<GalleryCategoryId>("all");
   const activeCategory =
     categories.find((c) => c.id === categoryId) ?? categories[0];
-  const images = activeCategory?.images ?? [];
+  const images = useMemo(
+    () => activeCategory?.images ?? [],
+    [activeCategory]
+  );
+  const imageAlts = useMemo(
+    () => images.map((src) => getHouseImageAltForSrc(house, src)),
+    [house, images]
+  );
   const [active, setActive] = useState(0);
   const [lightbox, setLightbox] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -59,6 +67,7 @@ export function HouseGallery({ house }: HouseGalleryProps) {
 
   if (!images.length) return null;
   const currentSrc = images[active];
+  const currentAlt = imageAlts[active] ?? getHouseImageAltForSrc(house, currentSrc);
 
   return (
     <>
@@ -89,7 +98,7 @@ export function HouseGallery({ house }: HouseGalleryProps) {
         >
           <HouseImage
             src={currentSrc}
-            alt={`${house.title} — фото ${active + 1}`}
+            alt={currentAlt}
             fill
             objectFit="contain"
             sizes="(max-width: 1024px) 100vw, 808px"
@@ -115,11 +124,11 @@ export function HouseGallery({ house }: HouseGalleryProps) {
                   active === index && "is-active"
                 )}
                 onClick={() => setActive(index)}
-                aria-label={`Фото ${index + 1}`}
+                aria-label={imageAlts[index] ?? `Фото ${index + 1}`}
               >
                 <HouseImage
                   src={img}
-                  alt=""
+                  alt={imageAlts[index] ?? getHouseImageAltForSrc(house, img)}
                   fill
                   objectFit="contain"
                   sizes="88px"
@@ -189,7 +198,7 @@ export function HouseGallery({ house }: HouseGalleryProps) {
                 >
                   <HouseImage
                     src={currentSrc}
-                    alt={`${house.title} — фото ${active + 1}`}
+                    alt={currentAlt}
                     fill
                     objectFit="contain"
                     sizes="92vw"

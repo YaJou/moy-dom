@@ -1,6 +1,7 @@
 "use client";
 
 import { HouseImage } from "@/components/ui/HouseImage";
+import { getHouseImageAlt } from "@/lib/house-images";
 import { Icon } from "@/components/ui/Icon";
 import type { HouseDetailContent } from "@/data/house-detail";
 import type { House } from "@/types/house";
@@ -52,7 +53,7 @@ export function HouseFloorPlan({ house, detail }: HouseFloorPlanProps) {
             >
               <HouseImage
                 src={detail.floorPlanImage}
-                alt={`Планировка — ${house.title}`}
+                alt={getHouseImageAlt(house, "планировка")}
                 fill
                 objectFit="contain"
                 sizes="(max-width: 1024px) 100vw, 60vw"
@@ -119,7 +120,7 @@ export function HouseFloorPlan({ house, detail }: HouseFloorPlanProps) {
                 >
                   <HouseImage
                     src={detail.floorPlanImage}
-                    alt={`Планировка — ${house.title}`}
+                    alt={getHouseImageAlt(house, "планировка")}
                     fill
                     objectFit="contain"
                     sizes="92vw"

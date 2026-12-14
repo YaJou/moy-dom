@@ -3,7 +3,7 @@
 import { CompareButton } from "@/components/house/CompareButton";
 import { Button } from "@/components/ui/button";
 import { HouseImage } from "@/components/ui/HouseImage";
-import { getHouseCover } from "@/lib/house-images";
+import { getHouseCover, getHouseImageAlt } from "@/lib/house-images";
 import { formatPrice, cn } from "@/lib/utils";
 import type { House, HouseBadge } from "@/types/house";
 import { MapPin, Maximize2, TreePine, DoorOpen } from "lucide-react";
@@ -61,7 +61,7 @@ export function HouseCard(props: HouseCardProps) {
       <div className="relative aspect-[4/3] overflow-hidden bg-[#f0f0f0]">
         <HouseImage
           src={cover}
-          alt={title}
+          alt={getHouseImageAlt(house, "фасад")}
           fill
           objectFit="cover"
           priority={priority}
