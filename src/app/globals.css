@@ -1136,12 +1136,21 @@
     }
   }
 
+  /* Весь чертёж в кадре: без scale, с небольшим полем по краям */
   .floorplans-image-img {
-    object-fit: contain;
+    object-fit: contain !important;
     object-position: center;
-    /* Подрезаем белые поля чертежа */
-    transform: scale(1.22);
-    transform-origin: center;
+    inset: 12px !important;
+    width: calc(100% - 24px) !important;
+    height: calc(100% - 24px) !important;
+  }
+
+  @media (min-width: 1024px) {
+    .floorplans-image-img {
+      inset: 16px !important;
+      width: calc(100% - 32px) !important;
+      height: calc(100% - 32px) !important;
+    }
   }
 
   .floorplans-zoom {
