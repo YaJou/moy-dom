@@ -273,11 +273,9 @@ export function HomeHero({
     </>
   ) : (
     <>
-      Свой дом.
+      Готовые дома с участком
       <br />
-      Свой участок.
-      <br />
-      <span className="text-forest">Новая жизнь.</span>
+      <span className="text-forest">в Энгельсе и Саратове</span>
     </>
   );
 
@@ -295,7 +293,9 @@ export function HomeHero({
         <div className="container-main">
           <div className="grid items-start gap-6 lg:grid-cols-[480px_1fr] lg:gap-6">
             <div className="min-w-0">
-              <p className="section-eyebrow">Дома с участком</p>
+              <p className="section-eyebrow">
+                {city ? "Дома с участком" : "Свой дом. Свой участок. Новая жизнь."}
+              </p>
               <h1 className="h1-desktop mt-4 text-balance text-text">
                 {heading}
               </h1>
