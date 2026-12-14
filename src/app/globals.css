@@ -3374,6 +3374,106 @@
     color: var(--muted);
   }
 
+  .ja-steps-wrap {
+    margin: 8px 0 28px;
+  }
+
+  .ja-steps-scheme {
+    margin: 0;
+    padding: 22px 18px 20px;
+    border-radius: var(--r-card);
+    background: linear-gradient(165deg, #1a332b 0%, var(--forest) 55%, #152820 100%);
+    color: #fff;
+  }
+
+  .ja-steps-scheme-title {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .ja-steps-scheme-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .ja-steps-scheme-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1.5px solid var(--orange);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .ja-steps-scheme-item:not(:last-child) {
+    margin-bottom: 22px;
+  }
+
+  .ja-steps-scheme-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+    width: 0;
+    height: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 9px solid var(--orange);
+    transform: translateX(-50%);
+  }
+
+  .ja-steps-scheme-num {
+    font-size: 22px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--orange);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ja-steps-scheme-text {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .ja-steps-scheme {
+      padding: 26px 28px 24px;
+    }
+
+    .ja-steps-scheme-title {
+      font-size: 20px;
+      line-height: 28px;
+    }
+
+    .ja-steps-scheme-item {
+      grid-template-columns: 44px minmax(0, 1fr);
+      padding: 16px 18px;
+    }
+
+    .ja-steps-scheme-num {
+      font-size: 26px;
+    }
+
+    .ja-steps-scheme-text {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+
   .ja-ul,
   .ja-ol {
     margin: 0 0 24px;

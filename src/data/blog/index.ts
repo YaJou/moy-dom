@@ -38,6 +38,12 @@ export type ArticleBlock =
       caption?: string;
     }
   | {
+      type: "steps-scheme";
+      title: string;
+      steps: string[];
+      caption?: string;
+    }
+  | {
       type: "faq";
       items: { question: string; answer: string }[];
     }

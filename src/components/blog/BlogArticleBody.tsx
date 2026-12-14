@@ -293,6 +293,28 @@ export function BlogArticleBody({
               </figure>
             );
 
+          case "steps-scheme":
+            return (
+              <figure key={index} className="ja-steps-wrap">
+                <div className="ja-steps-scheme" role="list" aria-label={block.title}>
+                  <p className="ja-steps-scheme-title">{block.title}</p>
+                  <ol className="ja-steps-scheme-list">
+                    {block.steps.map((step, stepIndex) => (
+                      <li key={step} className="ja-steps-scheme-item" role="listitem">
+                        <span className="ja-steps-scheme-num" aria-hidden>
+                          {stepIndex + 1}
+                        </span>
+                        <span className="ja-steps-scheme-text">{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                {block.caption ? (
+                  <figcaption className="ja-caption">{block.caption}</figcaption>
+                ) : null}
+              </figure>
+            );
+
           case "faq":
             return (
               <div key={index} className="pr-faq">
