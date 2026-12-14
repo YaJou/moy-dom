@@ -8,15 +8,19 @@ import type { HouseDetailContent } from "@/data/house-detail";
 
 export function buildHouseTitle(house: House): string {
   const price = formatPrice(house.price);
+  const soldPrefix = house.badge === "sold" ? "Продан: " : "";
   const alreadyHasPlace =
     house.title.includes(house.city) || house.title.includes(house.district);
   if (alreadyHasPlace) {
-    return `${house.title} — ${price} | Кров-Сервис`;
+    return `${soldPrefix}${house.title} — ${price} | Кров-Сервис`;
   }
-  return `${house.title} в ${house.district}, ${house.city} — ${price}`;
+  return `${soldPrefix}${house.title} в ${house.district}, ${house.city} — ${price}`;
 }
 
 export function buildHouseDescription(house: House): string {
+  if (house.badge === "sold") {
+    return `${house.shortDescription} Объект продан — подберём похожий дом в продаже. Звоните: ${siteConfig.phone}.`;
+  }
   if (house.id === 10) {
     return `${house.shortDescription} Звоните: ${siteConfig.phone}.`;
   }
@@ -94,7 +98,10 @@ export function buildHouseSchemas(
       url,
       price: house.price,
       priceCurrency: "RUB",
-      availability: "https://schema.org/InStock",
+      availability:
+        house.badge === "sold"
+          ? "https://schema.org/SoldOut"
+          : "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: {
         "@type": "Organization",
@@ -144,7 +151,10 @@ export function buildHouseSchemas(
       "@type": "Offer",
       price: house.price,
       priceCurrency: "RUB",
-      availability: "https://schema.org/InStock",
+      availability:
+        house.badge === "sold"
+          ? "https://schema.org/SoldOut"
+          : "https://schema.org/InStock",
     },
   };
 

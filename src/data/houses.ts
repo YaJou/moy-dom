@@ -29,7 +29,204 @@ const baseSpecs = {
   distanceToCenter: "10 км",
 };
 
-export const realHousesUnsorted: House[] = [
+/** Проданные — страницы остаются для SEO, в каталоге не показываем. */
+export const soldHousesUnsorted: House[] = [
+  {
+    id: 1,
+    slug: "natalino-mehanizatorov-105",
+    title: "Дом 105 м² на участке 10 сот.",
+    city: "Балаково",
+    district: "с. Натальино",
+    address:
+      "Саратовская обл., Балаковский р-н, с. Натальино, ул. Механизаторов",
+    price: 7_250_000,
+    area: 105,
+    land: 10,
+    rooms: 4,
+    bedrooms: 3,
+    featureLine: "Отдельная котельная",
+    image: "/images/houses/natalino-mehanizatorov-105/02.jpg",
+    images: imgs("natalino-mehanizatorov-105", 2),
+    badge: "sold",
+    readiness: "building",
+    lat: 52.048357,
+    lng: 47.912611,
+    mapUrl:
+      "https://yandex.ru/maps/?ll=47.912611%2C52.048357&z=16",
+    shortDescription:
+      "Одноэтажный дом 105 м² с террасой 15 м² на участке 10 соток в с. Натальино. Газ по границе, скважина, семейная ипотека.",
+    description:
+      "Одноэтажный дом в активно развивающемся посёлке Натальино. Площадь 105 м² + терраса 15 м², участок 10 соток. Планировка: 3 спальни, кухня-гостиная с выходом на террасу, 2 санузла, котельная. Облицовка кирпичом, кровля — гибкая черепица Технониколь, пластиковые окна включены в стоимость. Скважина и выгребная яма (4,5 м) в цене. Газовая труба вдоль участка, асфальтированный подъезд.",
+    highlights: [
+      "Семейная ипотека",
+      "Окна и дверь в стоимости",
+      "Терраса 15 м²",
+      "Скважина и канализация включены",
+      "Участок 10 соток в цене",
+    ],
+    specs: {
+      ...baseSpecs,
+      terrace: "Терраса 15 м²",
+    },
+    featured: false,
+    builder: "Кров-Сервис",
+  },
+  {
+    id: 2,
+    slug: "engels-snt-malinki-troitskaya-100",
+    title: "Дом 100 м² на участке 7,5 сот.",
+    city: "Энгельс",
+    district: 'СНТ «Малинки»',
+    address:
+      "Саратовская обл., г. Энгельс, СНТ «Малинки», ул. Троицкая",
+    price: 6_400_000,
+    area: 100,
+    land: 7.5,
+    rooms: 4,
+    bedrooms: 3,
+    featureLine: "Кухня-гостиная с террасой",
+    image: "/images/houses/engels-snt-malinki-troitskaya-100/02.jpg",
+    images: imgs("engels-snt-malinki-troitskaya-100", 15),
+    badge: "sold",
+    readiness: "building",
+    lat: 51.4621,
+    lng: 46.1558,
+    mapUrl: "https://yandex.ru/maps/?ll=46.155800%2C51.462100&z=16",
+    shortDescription:
+      "Дом 100 м² в СНТ «Малинки», ул. Троицкая: 3 спальни, 2 санузла, кухня-гостиная с выходом на террасу, участок 7,5 соток, скважина и выгребная яма.",
+    description:
+      "Продаётся одноэтажный дом 100 м² в СНТ «Малинки» (г. Энгельс), ул. Троицкая. Планировка: 3 спальни, 2 санузла, кухня-гостиная с выходом на террасу. Участок 7,5 соток со скважиной и выгребной ямой. Стены — газоблок с облицовочным кирпичом, кровля из гибкой черепицы, пластиковые окна. Подходит под семейную ипотеку.",
+    highlights: [
+      "СНТ «Малинки», ул. Троицкая",
+      "3 спальни, 2 санузла",
+      "Кухня-гостиная с террасой",
+      "Участок 7,5 соток",
+      "Скважина и выгребная яма",
+    ],
+    specs: {
+      floors: 1,
+      landCategory: "СНТ",
+      buildYear: 2026,
+      wallMaterial: "Газоблок + облицовочный кирпич",
+      foundation: "Монолитная лента 1,3 м × 0,45 м, бетон М250",
+      roof: "Гибкая черепица Технониколь",
+      bathroom: "2 санузла",
+      repair: "Под вашу отделку",
+      electricity: "Подключено",
+      water: "Скважина",
+      gas: "Планируется",
+      sewage: "Выгребная яма",
+      parking: "Парковочное место",
+      road: "Новая дорога до города",
+      infrastructure: ["Магнит", "Остановка", "Строительные магазины"],
+      mortgage: true,
+      familyMortgage: true,
+      distanceToCenter: "5–7 мин на авто",
+      terrace: "С выходом на террасу",
+    },
+    featured: false,
+    builder: "Кров-Сервис",
+  },
+  {
+    id: 3,
+    slug: "natalino-stepnaya-87",
+    title: "Дом 87 м² на участке 10 сот.",
+    city: "Балаково",
+    district: "с. Натальино",
+    address:
+      "Саратовская обл., Балаковский р-н, с. Натальино, Степная ул.",
+    price: 6_490_000,
+    area: 87,
+    land: 10,
+    rooms: 3,
+    bedrooms: 2,
+    featureLine: "Выход из гостиной во двор",
+    image: "/images/houses/natalino-stepnaya-87/02.jpg",
+    images: imgs("natalino-stepnaya-87", 2),
+    badge: "sold",
+    readiness: "building",
+    lat: 52.046118,
+    lng: 47.919969,
+    mapUrl:
+      "https://yandex.ru/maps/?ll=47.919969%2C52.046118&z=15",
+    shortDescription:
+      "Компактный дом 87 м² с террасой 15 м². 2 спальни по 16 м², кухня-гостиная, участок 10 соток в Натальино.",
+    description:
+      "Одноэтажный дом 87 м² + терраса 15 м² на участке 10 соток в с. Натальино. Планировка: 2 большие спальни по 16 м², кухня-гостиная с выходом на террасу, санузел, котельная. Кирпичная облицовка, гибкая черепица Технониколь, пластиковые окна и дверь в стоимости. Скважина, выгребная яма 4,5 м, газ по границе участка.",
+    highlights: [
+      "Выгодная цена",
+      "Семейная ипотека",
+      "Терраса 15 м²",
+      "2 спальни по 16 м²",
+      "Асфальтированный подъезд",
+    ],
+    specs: {
+      ...baseSpecs,
+      terrace: "Терраса 15 м²",
+    },
+    featured: false,
+    builder: "Кров-Сервис",
+  },
+  {
+    id: 4,
+    slug: "engels-snt-novoe-veselaya-116",
+    title: "Дом 116 м² на участке 8 сот.",
+    city: "Энгельс",
+    district: 'СНТ «Новое»',
+    address:
+      "Саратовская обл., г. Энгельс, СНТ «Новое», ул. Весёлая",
+    price: 7_290_000,
+    area: 116,
+    land: 8,
+    rooms: 4,
+    bedrooms: 3,
+    featureLine: "Два санузла",
+    image: "/images/houses/engels-snt-novoe-veselaya-116/02.jpg",
+    images: imgs("engels-snt-novoe-veselaya-116", 7),
+    badge: "sold",
+    readiness: "building",
+    lat: 51.4509,
+    lng: 46.1701,
+    mapUrl: "https://yandex.ru/maps/?ll=46.170100%2C51.450900&z=16",
+    shortDescription:
+      "Дом 116 м² в СНТ «Новое», ул. Весёлая: 3 спальни, 2 санузла, участок 8 соток, скважина, выгребная яма, 3 мин до магазина и 6 мин до садика.",
+    description:
+      "Продаётся одноэтажный дом 116 м² в СНТ «Новое» (г. Энгельс), ул. Весёлая. Планировка: 3 спальни, кухня-гостиная с выходом на террасу, 2 санузла. Участок 8 соток со скважиной и выгребной ямой. До детского сада — 6 минут, до магазина — 3 минуты. На въезде на улицу — автоматические ворота, удобный проезд зимой и летом. Подходит под семейную ипотеку.",
+    highlights: [
+      "Ул. Весёлая, СНТ «Новое»",
+      "3 мин до магазина, 6 мин до садика",
+      "Автоматические ворота на въезде",
+      "Участок 8 соток",
+      "Скважина и выгребная яма",
+    ],
+    specs: {
+      floors: 1,
+      landCategory: "СНТ",
+      buildYear: 2026,
+      wallMaterial: "Газоблок + облицовочный кирпич",
+      foundation: "Монолитная лента 1,3 м × 0,45 м, бетон М250",
+      roof: "Гибкая черепица Технониколь",
+      bathroom: "2 санузла",
+      repair: "Под вашу отделку",
+      electricity: "Подключено",
+      water: "Скважина",
+      gas: "Планируется",
+      sewage: "Выгребная яма",
+      parking: "Парковочное место",
+      road: "Удобный проезд зимой и летом",
+      infrastructure: ["Детский сад рядом", "Магазин рядом", "Автоматические ворота"],
+      mortgage: true,
+      familyMortgage: true,
+      distanceToCenter: "10–15 мин на авто",
+      terrace: "С выходом на террасу",
+    },
+    featured: false,
+    builder: "Кров-Сервис",
+  },
+];
+
+/** Активные объекты в продаже. */
+export const activeHousesUnsorted: House[] = [
   {
     id: 7,
     slug: "engels-snt-malinki-pokrovskoye-87",
@@ -274,11 +471,20 @@ export const realHousesUnsorted: House[] = [
   },
 ];
 
-/** Дома: сначала Энгельс, затем Саратов и Балаково. */
-export const realHouses: House[] = sortByCityPriority(realHousesUnsorted);
+/** Все дома (активные + проданные) для карточек и URL. */
+export const allHousesUnsorted: House[] = [
+  ...activeHousesUnsorted,
+  ...soldHousesUnsorted,
+];
+
+/** Активные дома в каталоге: сначала Энгельс, затем Саратов и Балаково. */
+export const realHouses: House[] = sortByCityPriority(activeHousesUnsorted);
+
+/** Все дома с приоритетом городов — для generateStaticParams / getHouseById. */
+export const allHouses: House[] = sortByCityPriority(allHousesUnsorted);
 
 export function getHouseById(id: number): House | undefined {
-  return realHouses.find((h) => h.id === id);
+  return allHouses.find((h) => h.id === id);
 }
 
 export function getHousesByCity(city: string): House[] {
@@ -292,4 +498,8 @@ export function getFeaturedHouses(): House[] {
 export function getMinHousePrice(): number {
   if (realHouses.length === 0) return 0;
   return Math.min(...realHouses.map((h) => h.price));
+}
+
+export function isSoldHouse(house: House): boolean {
+  return house.badge === "sold";
 }

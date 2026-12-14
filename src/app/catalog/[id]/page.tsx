@@ -17,7 +17,7 @@ import { HouseViewingCTA } from "@/components/house/HouseViewingCTA";
 import { SimilarHouses } from "@/components/house/SimilarHouses";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { getHouseDetail } from "@/data/house-detail";
-import { getHouseById, realHouses } from "@/data/houses";
+import { allHouses, getHouseById, isSoldHouse } from "@/data/houses";
 import { getCityCatalogHref } from "@/lib/catalog-urls";
 import { getReadinessLabel } from "@/lib/house-page";
 import {
@@ -32,7 +32,7 @@ interface HousePageProps {
 }
 
 export function generateStaticParams() {
-  return realHouses.map((house) => ({ id: String(house.id) }));
+  return allHouses.map((house) => ({ id: String(house.id) }));
 }
 
 export async function generateMetadata({
@@ -87,7 +87,13 @@ export default async function HousePage({ params }: HousePageProps) {
                 </p>
               </div>
               <div className="hp-hero-meta">
-                <span className="hp-status">{getReadinessLabel(house)}</span>
+                <span
+                  className={
+                    isSoldHouse(house) ? "hp-status is-sold" : "hp-status"
+                  }
+                >
+                  {getReadinessLabel(house)}
+                </span>
                 <HouseHeroActions houseId={house.id} />
               </div>
             </div>

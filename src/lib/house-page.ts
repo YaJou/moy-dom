@@ -44,6 +44,7 @@ const READINESS_LABEL: Record<House["readiness"], string> = {
 };
 
 export function getReadinessLabel(house: House): string {
+  if (house.badge === "sold") return "Продан";
   return READINESS_LABEL[house.readiness] ?? house.readiness;
 }
 

@@ -7,6 +7,7 @@ import {
   getReadinessLabel,
   priceIncludesSummary,
 } from "@/lib/house-page";
+import { isSoldHouse } from "@/data/houses";
 import { formatPrice } from "@/lib/utils";
 import type { House } from "@/types/house";
 import Link from "next/link";
@@ -17,6 +18,7 @@ interface HousePriceCardProps {
 
 export function HousePriceCard({ house }: HousePriceCardProps) {
   const { openViewing } = useViewingModal();
+  const sold = isSoldHouse(house);
   const params = [
     { label: "Дом", value: `${house.area} м²` },
     { label: "Участок", value: `${house.land} сот.` },
@@ -31,9 +33,13 @@ export function HousePriceCard({ house }: HousePriceCardProps) {
   ];
 
   return (
-    <div className="hp-price-card">
+    <div className={`hp-price-card${sold ? " is-sold" : ""}`}>
       <p className="hp-price-value">{formatPrice(house.price)}</p>
-      <p className="hp-price-includes">{priceIncludesSummary(house)}</p>
+      <p className="hp-price-includes">
+        {sold
+          ? "Объект продан. Ниже — похожие дома в продаже."
+          : priceIncludesSummary(house)}
+      </p>
 
       <dl className="hp-price-params">
         {params.map((item) => (
@@ -46,39 +52,68 @@ export function HousePriceCard({ house }: HousePriceCardProps) {
 
       <div className="hp-price-status">
         <span className="hp-price-status-pill">{getReadinessLabel(house)}</span>
-        <p>
-          Отделка: {house.specs.repair}. {house.specs.water},{" "}
-          {house.specs.sewage}. Газ: {house.specs.gas}.
-        </p>
+        {!sold ? (
+          <p>
+            Отделка: {house.specs.repair}. {house.specs.water},{" "}
+            {house.specs.sewage}. Газ: {house.specs.gas}.
+          </p>
+        ) : (
+          <p>Можем подобрать похожий дом по площади, цене и локации.</p>
+        )}
       </div>
 
       <div className="hp-price-actions">
-        <button
-          type="button"
-          className="hp-btn-primary"
-          onClick={() =>
-            openViewing({
-              houseId: house.id,
-              houseUrl: `/catalog/${house.id}`,
-              city: house.city,
-            })
-          }
-        >
-          Записаться на просмотр
-        </button>
-        <button
-          type="button"
-          className="hp-btn-secondary"
-          onClick={() =>
-            openViewing({
-              houseId: house.id,
-              houseUrl: `/catalog/${house.id}`,
-              city: house.city,
-            })
-          }
-        >
-          Задать вопрос об этом доме
-        </button>
+        {sold ? (
+          <>
+            <Link href="#similar" className="hp-btn-primary">
+              Смотреть похожие в продаже
+            </Link>
+            <button
+              type="button"
+              className="hp-btn-secondary"
+              onClick={() =>
+                openViewing({
+                  houseId: house.id,
+                  houseUrl: `/catalog/${house.id}`,
+                  city: house.city,
+                  intent: "callback",
+                  topic: "pick-budget",
+                })
+              }
+            >
+              Подобрать похожий дом
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="hp-btn-primary"
+              onClick={() =>
+                openViewing({
+                  houseId: house.id,
+                  houseUrl: `/catalog/${house.id}`,
+                  city: house.city,
+                })
+              }
+            >
+              Записаться на просмотр
+            </button>
+            <button
+              type="button"
+              className="hp-btn-secondary"
+              onClick={() =>
+                openViewing({
+                  houseId: house.id,
+                  houseUrl: `/catalog/${house.id}`,
+                  city: house.city,
+                })
+              }
+            >
+              Задать вопрос об этом доме
+            </button>
+          </>
+        )}
       </div>
 
       <a
@@ -101,22 +136,29 @@ export function HousePriceCard({ house }: HousePriceCardProps) {
 
 export function HouseMobileAsk({ house }: { house: House }) {
   const { openViewing } = useViewingModal();
+  const sold = isSoldHouse(house);
   return (
     <div className="hp-mobile-ask lg:hidden">
       <p className="hp-price-value">{formatPrice(house.price)}</p>
-      <button
-        type="button"
-        className="hp-btn-primary"
-        onClick={() =>
-          openViewing({
-            houseId: house.id,
-            houseUrl: `/catalog/${house.id}`,
-            city: house.city,
-          })
-        }
-      >
-        Записаться на просмотр
-      </button>
+      {sold ? (
+        <Link href="#similar" className="hp-btn-primary">
+          Смотреть похожие в продаже
+        </Link>
+      ) : (
+        <button
+          type="button"
+          className="hp-btn-primary"
+          onClick={() =>
+            openViewing({
+              houseId: house.id,
+              houseUrl: `/catalog/${house.id}`,
+              city: house.city,
+            })
+          }
+        >
+          Записаться на просмотр
+        </button>
+      )}
       <Link href={`tel:${siteConfig.phone.replace(/\D/g, "")}`} className="hp-link">
         {siteConfig.phone}
       </Link>

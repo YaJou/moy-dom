@@ -1,7 +1,7 @@
 "use client";
 
 import { HomeHouseCard } from "@/components/home/HomeHouseCard";
-import { realHouses } from "@/data/houses";
+import { isSoldHouse, realHouses } from "@/data/houses";
 import { getSimilarDiff } from "@/lib/house-page";
 import type { House } from "@/types/house";
 import Link from "next/link";
@@ -12,9 +12,10 @@ interface SimilarHousesProps {
 }
 
 export function SimilarHouses({ house }: SimilarHousesProps) {
+  const sold = isSoldHouse(house);
   const similar = useMemo(() => {
     return realHouses
-      .filter((h) => h.id !== house.id)
+      .filter((h) => h.id !== house.id && !isSoldHouse(h))
       .map((h) => ({
         house: h,
         diff: getSimilarDiff(house, h),
@@ -32,11 +33,19 @@ export function SimilarHouses({ house }: SimilarHousesProps) {
   return (
     <section className="hp-section" id="similar">
       <div className="hp-similar-head">
-        <h2 className="hp-h2">Похожие дома</h2>
-        <Link href="/catalog" className="hp-link">
+        <h2 className="hp-h2">
+          {sold ? "Похожие дома в продаже" : "Похожие дома"}
+        </h2>
+        <Link href="/catalog/" className="hp-link">
           Все дома →
         </Link>
       </div>
+      {sold ? (
+        <p className="hp-lead">
+          Этот объект уже продан. Ниже — актуальные дома, похожие по площади и
+          цене.
+        </p>
+      ) : null}
       <div className="hp-similar-grid">
         {similar.map(({ house: h, diff }) => (
           <div key={h.id} className="hp-similar-item">

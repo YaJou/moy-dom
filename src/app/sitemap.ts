@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogArticles } from "@/data/blog";
-import { realHouses } from "@/data/houses";
+import { allHouses } from "@/data/houses";
 import { siteConfig } from "@/data/site";
 
 export const dynamic = "force-static";
@@ -35,9 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/sitemap/", priority: 0.3, changeFrequency: "monthly" },
   ];
 
-  const houses: Entry[] = realHouses.map((h) => ({
+  const houses: Entry[] = allHouses.map((h) => ({
     path: `/catalog/${h.id}/`,
-    priority: 0.9,
+    priority: h.badge === "sold" ? 0.5 : 0.9,
     changeFrequency: "weekly" as const,
   }));
 

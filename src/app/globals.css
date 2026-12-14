@@ -5423,6 +5423,16 @@
     font-weight: 700;
   }
 
+  .hp-status.is-sold {
+    background: rgba(120, 60, 40, 0.12);
+    color: #8a3b28;
+  }
+
+  .hp-price-card.is-sold .hp-price-status-pill {
+    background: rgba(120, 60, 40, 0.12);
+    color: #8a3b28;
+  }
+
   .hp-hero-actions {
     display: flex;
     gap: 8px;
