@@ -10,6 +10,7 @@ export const metadata: Metadata = buildPageMetadata({
   description: landing.seoDescription,
   path: "/catalog/saratov/",
   image: landing.heroImage,
+  indexable: landing.indexable !== false,
 });
 
 export default function SaratovLandingPage() {

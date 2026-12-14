@@ -13,6 +13,8 @@ import { IconMapPin } from "./icons";
 interface HomeHouseCardProps {
   house: House;
   priority?: boolean;
+  /** Честная подпись для домов из соседнего города (напр. «20 минут до Саратова»). */
+  proximityBadge?: string;
 }
 
 function roomsLabel(n: number): string {
@@ -31,7 +33,11 @@ function citySlug(city: string): string {
   return "balakovo";
 }
 
-export function HomeHouseCard({ house, priority = false }: HomeHouseCardProps) {
+export function HomeHouseCard({
+  house,
+  priority = false,
+  proximityBadge,
+}: HomeHouseCardProps) {
   const cover = getHouseCover(house);
   const statusLabel = house.readiness === "ready" ? "Готов" : "В продаже";
   const shortTitle = `Дом ${house.area} м²`;
@@ -57,6 +63,11 @@ export function HomeHouseCard({ house, priority = false }: HomeHouseCardProps) {
         <span className="status-badge absolute left-4 top-4">
           {statusLabel}
         </span>
+        {proximityBadge ? (
+          <span className="absolute bottom-3 left-4 right-14 rounded-md bg-black/60 px-2.5 py-1 text-[11px] font-semibold leading-snug text-white">
+            {proximityBadge}
+          </span>
+        ) : null}
         <FavoriteButton
           houseId={house.id}
           className="absolute right-4 top-4"

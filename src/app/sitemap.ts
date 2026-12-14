@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/catalog/", priority: 0.95, changeFrequency: "daily" },
     { path: "/catalog/saratov/", priority: 0.9, changeFrequency: "weekly" },
     { path: "/catalog/engels/", priority: 0.9, changeFrequency: "weekly" },
-    { path: "/catalog/balakovo/", priority: 0.9, changeFrequency: "weekly" },
+    // /catalog/balakovo/ — noindex, пока нет объектов в городе
     { path: "/compare/", priority: 0.5, changeFrequency: "monthly" },
     { path: "/saved/", priority: 0.5, changeFrequency: "monthly" },
     { path: "/blog/", priority: 0.8, changeFrequency: "weekly" },

@@ -65,15 +65,16 @@ type HeroSlide = {
   plan: string | null;
 };
 
-function pickCityHeroHouse(city: string): House {
+function pickCityHeroHouse(city: string, allowFallback = true): House | null {
   const pool = getHousesByCity(city);
   const withPhotos = pool.filter((h) => h.images.length >= 1);
   const preferred = CITY_HERO_SLUG[city];
-  return (
+  const picked =
     withPhotos.find((h) => h.slug === preferred) ??
     [...withPhotos].sort((a, b) => b.images.length - a.images.length)[0] ??
-    realHouses[0]
-  );
+    null;
+  if (picked) return picked;
+  return allowFallback ? realHouses[0] ?? null : null;
 }
 
 function photosForHouse(house: House): {
@@ -108,8 +109,27 @@ function buildHomeSlides(): HeroSlide[] {
   });
 }
 
-function buildCitySlides(city: string): HeroSlide[] {
-  const house = pickCityHeroHouse(city);
+function buildCitySlides(
+  city: string,
+  housesFrom?: string,
+  staticHeroImage?: string
+): HeroSlide[] {
+  if (staticHeroImage) {
+    const placeholder = realHouses[0];
+    if (!placeholder) return [];
+    return [
+      {
+        house: placeholder,
+        facade: staticHeroImage,
+        interior: staticHeroImage,
+        plan: null,
+      },
+    ];
+  }
+
+  const sourceCity = housesFrom ?? city;
+  const house = pickCityHeroHouse(sourceCity, !housesFrom);
+  if (!house) return [];
   const split = photosForHouse(house);
   const facade = split.facade.slice(0, 3);
   const interiorPool = split.interior.slice(0, 3);
@@ -131,6 +151,10 @@ export type HomeHeroProps = {
   titleAccent?: string;
   subtitle?: string;
   catalogHref?: string;
+  /** Брать фото домов из другого города (Саратов → Энгельс). */
+  heroHousesFrom?: string;
+  /** Статичное фото без карточки чужого объекта (пустой город). */
+  staticHeroImage?: string;
 };
 
 export function HomeHero({
@@ -139,12 +163,18 @@ export function HomeHero({
   titleAccent,
   subtitle,
   catalogHref = "/#homes",
+  heroHousesFrom,
+  staticHeroImage,
 }: HomeHeroProps = {}) {
   const slides = useMemo(
-    () => (city ? buildCitySlides(city) : buildHomeSlides()),
-    [city]
+    () =>
+      city
+        ? buildCitySlides(city, heroHousesFrom, staticHeroImage)
+        : buildHomeSlides(),
+    [city, heroHousesFrom, staticHeroImage]
   );
   const multiHouse = !city;
+  const staticHero = Boolean(staticHeroImage);
 
   const { openViewing } = useViewingModal();
   const minPrice = city ? getCityMinPrice(city) : getMinHousePrice();
@@ -165,10 +195,13 @@ export function HomeHero({
   const activeSlide = slides[slideIndex] ?? slides[0];
   const heroHouse = activeSlide?.house ?? realHouses[0];
 
-  const hasPlan = multiHouse
-    ? slides.every((s) => Boolean(s.plan))
-    : Boolean(activeSlide?.plan);
-  const hasInterior = slides.every((s) => Boolean(s.interior));
+  const hasPlan =
+    !staticHero &&
+    (multiHouse
+      ? slides.every((s) => Boolean(s.plan))
+      : Boolean(activeSlide?.plan));
+  const hasInterior =
+    !staticHero && slides.every((s) => Boolean(s.interior));
 
   const displayPhotos = useMemo(() => {
     if (mode === "plan") {
@@ -187,9 +220,15 @@ export function HomeHero({
       ? (activeSlide?.plan ?? activeSlide?.facade ?? displayPhotos[0])
       : (displayPhotos[slideIndex] ?? displayPhotos[0]);
 
-  const shortTitle = `Дом ${heroHouse.area} м² · ${heroHouse.land} соток`;
+  const shortTitle = staticHero
+    ? city
+      ? `${city} и область`
+      : "Кров-Сервис"
+    : `Дом ${heroHouse.area} м² · ${heroHouse.land} соток`;
   const modeIndex = mode === "facade" ? 0 : mode === "interior" ? 1 : 2;
-  const tabCount = 1 + (hasInterior ? 1 : 0) + (hasPlan ? 1 : 0);
+  const tabCount = staticHero
+    ? 1
+    : 1 + (hasInterior ? 1 : 0) + (hasPlan ? 1 : 0);
 
   const goTo = useCallback(
     (index: number) => {
@@ -401,36 +440,46 @@ export function HomeHero({
                     />
                   </button>
 
-                  <Link
-                    href={`/catalog/${heroHouse.id}`}
-                    className="hero-float-card pointer-events-auto"
-                    onClick={() =>
-                      analytics.selectItem(heroHouse.id, heroHouse.title)
-                    }
-                  >
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={heroHouse.id}
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <p className="hero-float-title">{shortTitle}</p>
-                        <p className="hero-float-place">
-                          {heroHouse.city}, {heroHouse.district}
-                        </p>
-                        <div className="hero-float-row">
-                          <p className="hero-float-price">
-                            {formatPrice(heroHouse.price)}
+                  {staticHero ? (
+                    <div className="hero-float-card pointer-events-none">
+                      <p className="hero-float-title">{shortTitle}</p>
+                      <p className="hero-float-place">Пока нет объектов в продаже</p>
+                      <div className="hero-float-row">
+                        <p className="hero-float-price">Скоро новые дома</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link
+                      href={`/catalog/${heroHouse.id}`}
+                      className="hero-float-card pointer-events-auto"
+                      onClick={() =>
+                        analytics.selectItem(heroHouse.id, heroHouse.title)
+                      }
+                    >
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.div
+                          key={heroHouse.id}
+                          initial={{ opacity: 0, y: 6 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -4 }}
+                          transition={{ duration: 0.2 }}
+                        >
+                          <p className="hero-float-title">{shortTitle}</p>
+                          <p className="hero-float-place">
+                            {heroHouse.city}, {heroHouse.district}
                           </p>
-                          <span className="hero-float-arrow">
-                            <IconArrow className="h-4 w-4 sm:h-5 sm:w-5" />
-                          </span>
-                        </div>
-                      </motion.div>
-                    </AnimatePresence>
-                  </Link>
+                          <div className="hero-float-row">
+                            <p className="hero-float-price">
+                              {formatPrice(heroHouse.price)}
+                            </p>
+                            <span className="hero-float-arrow">
+                              <IconArrow className="h-4 w-4 sm:h-5 sm:w-5" />
+                            </span>
+                          </div>
+                        </motion.div>
+                      </AnimatePresence>
+                    </Link>
+                  )}
                 </div>
               </div>
 

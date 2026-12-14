@@ -33,8 +33,7 @@ const sections = [
     title: "Города",
     links: [
       { label: "Дома в Энгельсе", href: "/catalog/engels/" },
-      { label: "Дома в Саратове", href: "/catalog/saratov/" },
-      { label: "Дома в Балаково", href: "/catalog/balakovo/" },
+      { label: "Дома рядом с Саратовом", href: "/catalog/saratov/" },
     ],
   },
   {

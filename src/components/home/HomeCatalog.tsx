@@ -35,26 +35,44 @@ function getCatalogHouses(
 
 export type HomeCatalogProps = {
   city?: string;
+  /** Если задан — берём дома из этого города (для «рядом с Саратовом»). */
+  housesFromCity?: string;
   title?: string;
   subtitle?: string;
   catalogHref?: string;
+  catalogLinkLabel?: string;
+  proximityBadge?: string;
+  emptyMessage?: string;
+  emptyCtaHref?: string;
+  emptyCtaLabel?: string;
   limit?: number;
 };
 
 export function HomeCatalog({
   city,
+  housesFromCity,
   title = "Дома, которые можно посмотреть",
   subtitle = "Сравните расположение, планировку и комплектацию",
   catalogHref = "/catalog/",
+  catalogLinkLabel,
+  proximityBadge,
+  emptyMessage,
+  emptyCtaHref,
+  emptyCtaLabel = "весь каталог",
   limit = 3,
 }: HomeCatalogProps = {}) {
   const [tab, setTab] = useState<(typeof tabs)[number]["id"]>("all");
   const { openViewing } = useViewingModal();
+  const sourceCity = housesFromCity ?? city;
 
   const houses = useMemo(
-    () => getCatalogHouses(tab, city).slice(0, limit),
-    [tab, city, limit]
+    () => getCatalogHouses(tab, sourceCity).slice(0, limit),
+    [tab, sourceCity, limit]
   );
+
+  const linkLabel =
+    catalogLinkLabel ??
+    (housesFromCity ? "Все дома рядом ↗" : city ? "Все в городе ↗" : "Весь каталог ↗");
 
   return (
     <section id="homes" className="bg-page pb-12 pt-6">
@@ -65,7 +83,7 @@ export function HomeCatalog({
               <h2 className="h2-desktop font-extrabold text-text">{title}</h2>
             </div>
             <Link href={catalogHref} className="catalog-all-link shrink-0">
-              {city ? "Все в городе ↗" : "Весь каталог ↗"}
+              {linkLabel}
             </Link>
           </div>
           <p className="mt-3 text-base text-muted">{subtitle}</p>
@@ -90,12 +108,27 @@ export function HomeCatalog({
         {houses.length === 0 ? (
           <div className="mt-8 rounded-panel border border-border bg-surface p-8 text-center">
             <p className="text-muted">
-              По выбранному фильтру домов нет. Попробуйте другую вкладку или{" "}
-              <Link href={catalogHref} className="font-semibold text-orange">
-                весь каталог
-              </Link>
-              .
+              {emptyMessage ?? (
+                <>
+                  По выбранному фильтру домов нет. Попробуйте другую вкладку или{" "}
+                  <Link
+                    href={emptyCtaHref ?? catalogHref}
+                    className="font-semibold text-orange"
+                  >
+                    {emptyCtaLabel}
+                  </Link>
+                  .
+                </>
+              )}
             </p>
+            {emptyMessage ? (
+              <Link
+                href={emptyCtaHref ?? catalogHref}
+                className="mt-4 inline-flex font-semibold text-orange hover:underline"
+              >
+                {emptyCtaLabel} ↗
+              </Link>
+            ) : null}
           </div>
         ) : (
           <div className="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
@@ -104,6 +137,7 @@ export function HomeCatalog({
                 key={house.id}
                 house={house}
                 priority={i === 0}
+                proximityBadge={proximityBadge}
               />
             ))}
           </div>
@@ -126,10 +160,12 @@ export function HomeCatalog({
             className="catalog-cta-btn"
             onClick={() =>
               openViewing({
-                city,
+                city: housesFromCity ?? city,
                 filters: JSON.stringify({
                   ...DEFAULT_FILTERS,
-                  ...(city ? { city } : {}),
+                  ...(housesFromCity || city
+                    ? { city: housesFromCity ?? city }
+                    : {}),
                 }),
               })
             }

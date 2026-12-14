@@ -31,6 +31,8 @@ type OgOptions = {
   image?: string;
   type?: "website" | "article";
   publishedTime?: string;
+  /** false = noindex, nofollow (страница без оффера / временно пустая). */
+  indexable?: boolean;
 };
 
 export function buildPageMetadata({
@@ -40,6 +42,7 @@ export function buildPageMetadata({
   image = "/og-image.jpg",
   type = "website",
   publishedTime,
+  indexable = true,
 }: OgOptions): Metadata {
   const url = absoluteUrl(path);
   const canonical = canonicalPath(path);
@@ -49,6 +52,9 @@ export function buildPageMetadata({
     title,
     description,
     alternates: { canonical },
+    ...(indexable
+      ? {}
+      : { robots: { index: false, follow: false, googleBot: { index: false, follow: false } } }),
     openGraph: {
       title,
       description,
