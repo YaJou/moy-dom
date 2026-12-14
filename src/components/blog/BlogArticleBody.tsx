@@ -193,21 +193,40 @@ export function BlogArticleBody({
           }
 
           case "links":
-            if (journal) return null;
             return (
               <div
                 key={index}
-                className="mb-8 rounded-card border border-border bg-background p-4 sm:p-5"
+                className={
+                  journal
+                    ? "ja-card"
+                    : "mb-8 rounded-card border border-border bg-background p-4 sm:p-5"
+                }
               >
-                <p className="mb-3 text-sm font-semibold text-dark">
+                <p
+                  className={
+                    journal
+                      ? "ja-callout-title"
+                      : "mb-3 text-sm font-semibold text-dark"
+                  }
+                >
                   {block.title}
                 </p>
-                <ul className="flex flex-wrap gap-2">
+                <ul
+                  className={
+                    journal
+                      ? "mt-3 flex flex-wrap gap-2"
+                      : "flex flex-wrap gap-2"
+                  }
+                >
                   {block.links.map((link) => (
                     <li key={link.href + link.label}>
                       <Link
                         href={link.href}
-                        className="inline-flex rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-forest"
+                        className={
+                          journal
+                            ? "inline-flex rounded-md border border-border bg-white px-3 py-1.5 text-sm font-medium text-forest hover:underline"
+                            : "inline-flex rounded-full border border-border bg-white px-3 py-1.5 text-xs font-medium text-forest"
+                        }
                       >
                         {link.label}
                       </Link>

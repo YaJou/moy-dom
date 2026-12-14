@@ -222,4 +222,17 @@ export const otdelkaBlocks: ArticleBlock[] = [
     title: "Короткий вывод",
     text: "Предчистовая — золотая середина: дом уже подготовлен, а стиль финиша выбираете вы. Главное — сверить список работ с конкретным объектом на просмотре.",
   },
+  {
+    type: "links",
+    title: "Читайте также",
+    links: [
+      {
+        label: "Планировка одноэтажного дома 100 кв м",
+        href: "/blog/planirovka-odnoetazhnogo-doma-100-kv-m/",
+      },
+      { label: "Готовый дом или строительство", href: "/blog/prichiny/" },
+      { label: "Ипотека на готовый дом", href: "/blog/ipoteka/" },
+      { label: "Как выбрать участок", href: "/blog/uchastok/" },
+    ],
+  },
 ];

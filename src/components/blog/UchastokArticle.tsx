@@ -387,7 +387,11 @@ export function UchastokArticle({ article }: { article: BlogArticle }) {
         <BlogRelatedArticles
           article={{
             ...article,
-            relatedSlugs: ["prichiny", "otdelka", "ipoteka"],
+            relatedSlugs: [
+              "planirovka-odnoetazhnogo-doma-100-kv-m",
+              "prichiny",
+              "otdelka",
+            ],
           }}
         />
       </div>

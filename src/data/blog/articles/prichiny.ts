@@ -220,6 +220,10 @@ export const prichinyBlocks: ArticleBlock[] = [
     type: "links",
     title: "Полезные ссылки",
     links: [
+      {
+        label: "Планировка одноэтажного дома 100 кв м",
+        href: "/blog/planirovka-odnoetazhnogo-doma-100-kv-m/",
+      },
       { label: "Ипотека на готовый дом", href: "/blog/ipoteka/" },
       { label: "Предчистовая отделка", href: "/blog/otdelka/" },
       { label: "Как выбрать участок", href: "/blog/uchastok/" },

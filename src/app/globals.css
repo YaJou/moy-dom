@@ -3192,6 +3192,10 @@
     background: #fff;
   }
 
+  .ja-cover-frame img {
+    object-position: center 70%;
+  }
+
   @media (min-width: 768px) {
     .ja-cover-frame {
       aspect-ratio: auto;

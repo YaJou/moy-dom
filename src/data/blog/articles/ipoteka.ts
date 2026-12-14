@@ -168,6 +168,10 @@ export const ipotekaBlocks: ArticleBlock[] = [
     type: "links",
     title: "Полезные ссылки",
     links: [
+      {
+        label: "Планировка одноэтажного дома 100 кв м",
+        href: "/blog/planirovka-odnoetazhnogo-doma-100-kv-m/",
+      },
       { label: "Как выбрать участок под дом", href: "/blog/uchastok/" },
       { label: "Предчистовая отделка", href: "/blog/otdelka/" },
       { label: "Каталог готовых домов", href: "/catalog/" },
