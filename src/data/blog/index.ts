@@ -1,6 +1,7 @@
 import { ipotekaBlocks } from "@/data/blog/articles/ipoteka";
 import { otdelkaBlocks } from "@/data/blog/articles/otdelka";
 import { planirovkaBlocks } from "@/data/blog/articles/planirovka";
+import { ploshchadBlocks } from "@/data/blog/articles/ploshchad";
 import { prichinyBlocks } from "@/data/blog/articles/prichiny";
 import { uchastokBlocks } from "@/data/blog/articles/uchastok";
 
@@ -143,6 +144,45 @@ export const blogHubCopy = {
 
 export const blogArticles: BlogArticle[] = [
   {
+    slug: "kakaya-ploshchad-doma-nuzhna-dlya-semi",
+    title:
+      "Какая площадь дома нужна семье: считаем по комнатам, а не по метрам",
+    seoTitle:
+      "Какая площадь дома нужна для семьи: расчёт по комнатам, 2026",
+    cardTitle: "Какая площадь дома нужна для семьи",
+    description:
+      "Считаем площадь дома по составу семьи: сколько спален и санузлов нужно и что помещается в 87, 105 и 200 м² на планах готовых домов. Смотрите планы и цены.",
+    excerpt:
+      "Сколько спален и санузлов нужно семье и что помещается в 87, 105 и 200 м² на планах готовых домов.",
+    date: "15 декабря 2026",
+    dateIso: "2026-12-15",
+    category: "construction",
+    topicLabel: "Площадь",
+    categoryLabel: "Площадь",
+    popular: true,
+    readTime: "18 мин",
+    image: "/images/blog/ploshchad/cover-house-plot.webp",
+    coverAlt:
+      "Одноэтажный дом Кров-Сервис с участком в СНТ «Малинки», Энгельс",
+    coverCaption:
+      "Одноэтажный дом Кров-Сервис с участком в СНТ «Малинки», Энгельс",
+    layout: "journal",
+    taskId: "house",
+    author: {
+      name: "Кров-Сервис",
+      role: "Отдел продаж и сопровождения объектов",
+      experience:
+        "Помогаем подобрать площадь дома под состав семьи: спальни, санузлы, участок и комплектацию до просмотра.",
+      href: "/about/",
+    },
+    relatedSlugs: [
+      "planirovka-odnoetazhnogo-doma-100-kv-m",
+      "uchastok",
+      "prichiny",
+    ],
+    blocks: ploshchadBlocks,
+  },
+  {
     slug: "planirovka-odnoetazhnogo-doma-100-kv-m",
     title: "Планировка одноэтажного дома 100 кв м: что смотреть на плане",
     seoTitle:
@@ -173,7 +213,11 @@ export const blogArticles: BlogArticle[] = [
         "Помогаем сравнить планировки готовых домов: площади комнат, участок и комплектацию до просмотра.",
       href: "/about/",
     },
-    relatedSlugs: ["prichiny", "otdelka", "ipoteka"],
+    relatedSlugs: [
+      "kakaya-ploshchad-doma-nuzhna-dlya-semi",
+      "prichiny",
+      "otdelka",
+    ],
     blocks: planirovkaBlocks,
   },
   {
@@ -205,7 +249,11 @@ export const blogArticles: BlogArticle[] = [
         "Помогаем оценить участок вместе с домом: подъезд, двор, коммуникации и вопросы до покупки. Юридический вывод — по документам конкретного объекта.",
       href: "/about/",
     },
-    relatedSlugs: ["planirovka-odnoetazhnogo-doma-100-kv-m", "prichiny", "otdelka"],
+    relatedSlugs: [
+      "kakaya-ploshchad-doma-nuzhna-dlya-semi",
+      "planirovka-odnoetazhnogo-doma-100-kv-m",
+      "prichiny",
+    ],
     blocks: uchastokBlocks,
   },
   {
@@ -237,9 +285,9 @@ export const blogArticles: BlogArticle[] = [
       href: "/about/",
     },
     relatedSlugs: [
+      "kakaya-ploshchad-doma-nuzhna-dlya-semi",
       "planirovka-odnoetazhnogo-doma-100-kv-m",
       "uchastok",
-      "otdelka",
     ],
     blocks: ipotekaBlocks,
   },
@@ -273,9 +321,9 @@ export const blogArticles: BlogArticle[] = [
       href: "/about/",
     },
     relatedSlugs: [
+      "kakaya-ploshchad-doma-nuzhna-dlya-semi",
       "planirovka-odnoetazhnogo-doma-100-kv-m",
       "prichiny",
-      "uchastok",
     ],
     blocks: otdelkaBlocks,
   },
@@ -313,9 +361,9 @@ export const blogArticles: BlogArticle[] = [
       href: "/about/",
     },
     relatedSlugs: [
+      "kakaya-ploshchad-doma-nuzhna-dlya-semi",
       "planirovka-odnoetazhnogo-doma-100-kv-m",
       "ipoteka",
-      "otdelka",
     ],
     blocks: prichinyBlocks,
   },

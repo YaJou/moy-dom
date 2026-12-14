@@ -388,9 +388,9 @@ export function UchastokArticle({ article }: { article: BlogArticle }) {
           article={{
             ...article,
             relatedSlugs: [
+              "kakaya-ploshchad-doma-nuzhna-dlya-semi",
               "planirovka-odnoetazhnogo-doma-100-kv-m",
               "prichiny",
-              "otdelka",
             ],
           }}
         />

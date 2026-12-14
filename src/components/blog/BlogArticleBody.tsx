@@ -157,7 +157,9 @@ export function BlogArticleBody({
                     {block.rows.map((row, rowIndex) => (
                       <tr key={rowIndex}>
                         {row.map((cell, cellIndex) => (
-                          <td key={cellIndex}>{cell}</td>
+                          <td key={cellIndex}>
+                            {richText(cell, linkClass)}
+                          </td>
                         ))}
                       </tr>
                     ))}
@@ -175,7 +177,7 @@ export function BlogArticleBody({
                   className={peach ? "ja-check-peach" : "ja-card"}
                 >
                   <p className="ja-callout-title">{block.title}</p>
-                  <p>{block.text}</p>
+                  <p>{richText(block.text, linkClass)}</p>
                 </aside>
               );
             }

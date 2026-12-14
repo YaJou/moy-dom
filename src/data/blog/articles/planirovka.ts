@@ -289,6 +289,10 @@ export const planirovkaBlocks: ArticleBlock[] = [
     title: "Читайте также",
     links: [
       {
+        label: "Какая площадь дома нужна для семьи",
+        href: "/blog/kakaya-ploshchad-doma-nuzhna-dlya-semi/",
+      },
+      {
         label: "Готовый дом или строительство",
         href: "/blog/prichiny/",
       },

@@ -227,6 +227,10 @@ export const otdelkaBlocks: ArticleBlock[] = [
     title: "Читайте также",
     links: [
       {
+        label: "Какая площадь дома нужна для семьи",
+        href: "/blog/kakaya-ploshchad-doma-nuzhna-dlya-semi/",
+      },
+      {
         label: "Планировка одноэтажного дома 100 кв м",
         href: "/blog/planirovka-odnoetazhnogo-doma-100-kv-m/",
       },

@@ -18,6 +18,7 @@ import {
   type BlogArticle,
 } from "@/data/blog";
 import { PLANIROVKA_FAQ } from "@/data/blog/articles/planirovka";
+import { PLOSHCHAD_FAQ } from "@/data/blog/articles/ploshchad";
 import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -225,13 +226,18 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   const article = getBlogArticle(slug);
   if (!article) notFound();
 
-  const faqItems =
+  const faqSource =
     article.slug === "planirovka-odnoetazhnogo-doma-100-kv-m"
-      ? PLANIROVKA_FAQ.map((item) => ({
-          question: item.question,
-          answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
-        }))
-      : [];
+      ? PLANIROVKA_FAQ
+      : article.slug === "kakaya-ploshchad-doma-nuzhna-dlya-semi"
+        ? PLOSHCHAD_FAQ
+        : null;
+  const faqItems = faqSource
+    ? faqSource.map((item) => ({
+        question: item.question,
+        answer: item.answer.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+      }))
+    : [];
 
   return (
     <>

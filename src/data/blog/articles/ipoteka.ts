@@ -169,6 +169,10 @@ export const ipotekaBlocks: ArticleBlock[] = [
     title: "Полезные ссылки",
     links: [
       {
+        label: "Какая площадь дома нужна для семьи",
+        href: "/blog/kakaya-ploshchad-doma-nuzhna-dlya-semi/",
+      },
+      {
         label: "Планировка одноэтажного дома 100 кв м",
         href: "/blog/planirovka-odnoetazhnogo-doma-100-kv-m/",
       },

@@ -354,7 +354,7 @@ export function PrichinyArticle({ article }: { article: BlogArticle }) {
         <BlogRelatedArticles
           article={{
             ...article,
-            relatedSlugs: ["ipoteka", "otdelka", "uchastok"],
+            relatedSlugs: ["kakaya-ploshchad-doma-nuzhna-dlya-semi", "planirovka-odnoetazhnogo-doma-100-kv-m", "ipoteka"],
           }}
         />
       </div>
