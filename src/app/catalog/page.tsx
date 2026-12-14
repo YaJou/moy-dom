@@ -3,6 +3,7 @@ import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { CatalogPageClient } from "./CatalogPageClient";
+import { CatalogStaticFallback } from "./CatalogStaticFallback";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Каталог готовых домов",
@@ -30,13 +31,12 @@ export default function CatalogPage() {
           </p>
         </div>
       </section>
-      <Suspense
-        fallback={
-          <div className="container-main py-16 text-center text-gray">
-            Загрузка каталога…
-          </div>
-        }
-      >
+      {/*
+        useSearchParams() требует Suspense. В статическом HTML раньше попадал
+        только «Загрузка каталога…» — робот не видел карточки. Фолбэк теперь
+        сразу отдаёт полный список домов со ссылками, как на страницах городов.
+      */}
+      <Suspense fallback={<CatalogStaticFallback />}>
         <CatalogPageClient />
       </Suspense>
     </>
