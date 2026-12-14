@@ -9,6 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Ваша подборка домов без регистрации. Можно поделиться ссылкой с семьёй.",
   path: "/saved/",
+  indexable: false,
 });
 
 export default function SavedPage() {
