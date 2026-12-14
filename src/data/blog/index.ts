@@ -159,7 +159,7 @@ export const blogArticles: BlogArticle[] = [
     categoryLabel: "Планировка",
     popular: true,
     readTime: "16 мин",
-    image: "/images/houses/engels-snt-malinki-pokrovskoye-105/02.webp",
+    image: "/images/blog/planirovka/cover-facade.webp",
     coverAlt:
       "Одноэтажный дом 105 м² Кров-Сервис в СНТ «Малинки», Энгельс: фасад",
     coverCaption:

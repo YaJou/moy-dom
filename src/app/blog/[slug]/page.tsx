@@ -107,7 +107,7 @@ function JournalArticle({ article }: { article: BlogArticle }) {
               alt={article.coverAlt ?? article.coverCaption ?? article.title}
               fill
               objectFit="cover"
-              sizes="1200px"
+              sizes="(max-width: 768px) 100vw, 1600px"
               priority
             />
           </div>
