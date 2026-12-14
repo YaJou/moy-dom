@@ -5,8 +5,6 @@ import type { House } from "@/types/house";
 
 /** Houses where 01.jpg is a real floor plan (see README in each folder). */
 const FLOOR_PLAN_BY_ID: Record<number, string> = {
-  2: "/images/houses/engels-snt-malinki-troitskaya-100/01.jpg",
-  4: "/images/houses/engels-snt-novoe-veselaya-116/01.jpg",
   7: "/images/houses/engels-snt-malinki-pokrovskoye-87/01.jpg",
   8: "/images/houses/engels-snt-malinki-pokrovskoye-105/01.jpg",
   10: "/images/houses/engels-mostootryad-200/01.jpg",

@@ -46,7 +46,7 @@ export function CityLandingPage({ slug }: CityLandingPageProps) {
   const landing = getCityLanding(slug);
   const includedPhoto =
     slug === "balakovo"
-      ? "/images/houses/natalino-stepnaya-87/02.jpg"
+      ? "/images/houses/engels-snt-malinki-pokrovskoye-87/02.jpg"
       : undefined;
 
   return (

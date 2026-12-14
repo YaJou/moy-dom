@@ -46,7 +46,7 @@ const homeTitle =
   "Готовые дома в Энгельсе, Саратове, Балаково — Кров-Сервис";
 
 const LCP_IMAGE =
-  "/images/houses/engels-snt-novoe-veselaya-116/02.jpg";
+  "/images/houses/engels-snt-malinki-pokrovskoye-105/02.jpg";
 
 export default function HomePage() {
   const citations = homeCitability.sources.map((s) => ({

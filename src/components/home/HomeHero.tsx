@@ -36,15 +36,14 @@ const HOME_HERO_SHOTS: {
   interior: string;
 }[] = [
   {
-    id: 4,
-    facade: "/images/houses/engels-snt-novoe-veselaya-116/02.jpg",
-    // У этого объекта пока нет отдельного интерьера — кадр с входом/проёмом.
-    interior: "/images/houses/engels-snt-novoe-veselaya-116/07.jpg",
+    id: 9,
+    facade: "/images/houses/engels-snt-malinki-pokrovskoye-116/02.jpg",
+    interior: "/images/houses/engels-snt-malinki-pokrovskoye-116/07.jpg",
   },
   {
     id: 8,
-    facade: "/images/houses/engels-snt-malinki-pokrovskoye-105/03.jpg",
-    interior: "/images/houses/engels-snt-malinki-pokrovskoye-105/07.jpg",
+    facade: "/images/houses/engels-snt-malinki-pokrovskoye-105/02.jpg",
+    interior: "/images/houses/engels-snt-malinki-pokrovskoye-105/08.jpg",
   },
   {
     id: 7,
@@ -54,8 +53,7 @@ const HOME_HERO_SHOTS: {
 ];
 
 const CITY_HERO_SLUG: Record<string, string> = {
-  Балаково: "natalino-stepnaya-87",
-  Энгельс: "engels-snt-novoe-veselaya-116",
+  Энгельс: "engels-snt-malinki-pokrovskoye-105",
 };
 
 type PhotoMode = "facade" | "interior" | "plan";

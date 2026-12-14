@@ -11,7 +11,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 const HERO_HOUSE =
-  realHouses.find((h) => h.slug === "natalino-stepnaya-87") ?? realHouses[0];
+  realHouses.find((h) => h.slug === "engels-snt-malinki-pokrovskoye-105") ?? realHouses[0];
 
 function getHeroPhotos(house: House): string[] {
   const photos = house.images.filter((img) => !img.endsWith("/01.jpg"));
