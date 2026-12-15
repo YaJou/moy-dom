@@ -11,13 +11,35 @@ LOCAL_DIR = Path(__file__).resolve().parents[1] / "out"
 REMOTE_ROOT = "www/dom-krovservice64.ru"
 
 
-def connect():
+def connect(retries: int = 4):
     if not PASSWORD:
         raise SystemExit("Set REG_SSH_PASS env var")
-    client = paramiko.SSHClient()
-    client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    client.connect(HOST, username=USER, password=PASSWORD, timeout=30)
-    return client
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        client = paramiko.SSHClient()
+        client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+        try:
+            client.connect(
+                HOST,
+                username=USER,
+                password=PASSWORD,
+                timeout=60,
+                banner_timeout=60,
+                auth_timeout=60,
+            )
+            return client
+        except Exception as err:  # noqa: BLE001 — retry flaky SSH banners
+            last_err = err
+            print(f"SSH connect attempt {attempt}/{retries} failed: {err}")
+            try:
+                client.close()
+            except Exception:  # noqa: BLE001
+                pass
+            if attempt < retries:
+                import time
+
+                time.sleep(3 * attempt)
+    raise last_err if last_err else SystemExit("SSH connect failed")
 
 
 def ensure_dir(sftp, remote_dir: str):
