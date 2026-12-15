@@ -101,14 +101,22 @@ function JournalArticle({ article }: { article: BlogArticle }) {
           </div>
         </header>
 
-        <figure className="ja-cover">
+        <figure
+          className={
+            article.coverMode === "plan" ? "ja-cover ja-cover--plan" : "ja-cover"
+          }
+        >
           <div className="ja-cover-frame">
             <HouseImage
               src={article.image}
               alt={article.coverAlt ?? article.coverCaption ?? article.title}
               fill
-              objectFit="cover"
-              sizes="(max-width: 768px) 100vw, 1600px"
+              objectFit={article.coverMode === "plan" ? "contain" : "cover"}
+              sizes={
+                article.coverMode === "plan"
+                  ? "(max-width: 768px) 90vw, 480px"
+                  : "(max-width: 768px) 100vw, 1600px"
+              }
               priority
             />
           </div>

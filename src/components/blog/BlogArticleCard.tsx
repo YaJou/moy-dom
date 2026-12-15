@@ -13,12 +13,21 @@ export function BlogArticleCard({ article }: BlogArticleCardProps) {
 
   return (
     <article className="blog-hub-card">
-      <Link href={href} className="blog-hub-card-media">
+      <Link
+        href={href}
+        className={
+          article.coverMode === "plan"
+            ? "blog-hub-card-media blog-hub-card-media--plan"
+            : "blog-hub-card-media"
+        }
+      >
         <Image
           src={article.image}
           alt={title}
           fill
-          className="object-cover"
+          className={
+            article.coverMode === "plan" ? "object-contain" : "object-cover"
+          }
           sizes="(max-width: 768px) 100vw, 33vw"
           loading="lazy"
         />

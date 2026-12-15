@@ -3203,6 +3203,37 @@
     }
   }
 
+  /* План дома: уже колонки, без обрезки по высоте */
+  .ja-cover--plan {
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ja-cover--plan .ja-cover-frame {
+    aspect-ratio: 2 / 3;
+    height: auto;
+    overflow: hidden;
+    background: #f7f8f6;
+  }
+
+  .ja-cover--plan .ja-cover-frame img {
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  @media (min-width: 768px) {
+    .ja-cover--plan {
+      max-width: 480px;
+    }
+
+    .ja-cover--plan .ja-cover-frame {
+      aspect-ratio: 2 / 3;
+      height: auto;
+      max-height: 720px;
+    }
+  }
+
   .ja-caption {
     margin: 10px 0 0;
     font-size: 14px;
@@ -7471,6 +7502,11 @@
   display: block;
   aspect-ratio: 3 / 2;
   background: #eef1ee;
+}
+
+.blog-hub-card-media--plan {
+  background: #f4f5f3;
+  padding: 0.65rem 0.85rem;
 }
 
 .blog-hub-card-body {

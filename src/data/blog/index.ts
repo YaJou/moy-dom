@@ -101,6 +101,8 @@ export interface BlogArticle {
   /** alt обложки (если нет — title) */
   coverAlt?: string;
   coverCaption?: string;
+  /** plan = план дома: уже по ширине, без обрезки по высоте */
+  coverMode?: "photo" | "plan";
   layout?: "default" | "journal";
   author?: BlogArticleAuthor;
   blocks: ArticleBlock[];
@@ -161,11 +163,12 @@ export const blogArticles: BlogArticle[] = [
     categoryLabel: "Площадь",
     popular: true,
     readTime: "18 мин",
-    image: "/images/blog/ploshchad/cover-house-plot.webp",
+    image: "/images/blog/ploshchad/cover-plan.webp",
     coverAlt:
-      "Одноэтажный дом Кров-Сервис с участком в СНТ «Малинки», Энгельс",
+      "План одноэтажного дома 87 м² Кров-Сервис: 2 спальни и кухня-гостиная",
     coverCaption:
-      "Одноэтажный дом Кров-Сервис с участком в СНТ «Малинки», Энгельс",
+      "План дома 87 м² Кров-Сервис в СНТ «Малинки», Энгельс",
+    coverMode: "plan",
     layout: "journal",
     taskId: "house",
     author: {
@@ -199,11 +202,12 @@ export const blogArticles: BlogArticle[] = [
     categoryLabel: "Планировка",
     popular: true,
     readTime: "16 мин",
-    image: "/images/blog/planirovka/cover-facade.webp",
+    image: "/images/blog/planirovka/cover-plan.webp",
     coverAlt:
-      "Одноэтажный дом 105 м² Кров-Сервис в СНТ «Малинки», Энгельс: фасад",
+      "План одноэтажного дома 105 м² Кров-Сервис: 3 спальни, кухня-гостиная и санузлы",
     coverCaption:
-      "Одноэтажный дом 105 м² Кров-Сервис в СНТ «Малинки», Энгельс: фасад",
+      "План дома 105 м² Кров-Сервис в СНТ «Малинки», Энгельс",
+    coverMode: "plan",
     layout: "journal",
     taskId: "house",
     author: {
